@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf6ee">
+<meta name="description" content="用 19 道情景题梳理择偶偏好，保存属于你的结果卡。">
+<title>择偶定位上限测评</title>
+<style>
+:root {
+  --paper:#faf6ee; --surface:#fffdf8; --ink:#3d322c; --muted:#706054; --amber:#99653e; --accent:#c88a55; --rose:#b97a7a; --line:#e6d9c9;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  background:var(--paper); color:var(--ink);font:16px/1.65 var(--sans);font-synthesis:weight
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 79% 28%,#f1d4bf64,transparent 42%),radial-gradient(ellipse at 14% 69%,#ffe9bf50,transparent 45%),var(--paper)}
+button,a{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #8f5d40;outline-offset:4px}#app:focus{outline:none}
+main,.bar-inner,footer{width:min(1152px,calc(100% - 96px));margin-inline:auto}
+.bar-inner{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.product-name,.help,.link,.dismiss{border:0;background:transparent;padding:4px 0}
+.product-name{font-weight:710;font-size:1.05rem;letter-spacing:.055em}
+.help,.link,.dismiss{font-size:.9rem;color:#6c5749}.link,.help:hover,.dismiss:hover{text-decoration:underline;text-underline-offset:4px}
+.eyebrow{color:#805437;font-size:.92rem;font-weight:650;letter-spacing:.03em}
+.primary,.secondary{border:0;border-radius:100px;padding:11px 23px;min-height:44px;font-weight:650}
+.primary{background:#614632;color:#fffaf3;box-shadow:0 5px 10px -7px #4c2d1c86}.primary:hover{background:#795239}
+.secondary{background:#eee3d3;color:#503b2b}.secondary:hover{background:#e6d6c5}.subtle{font-size:.91rem;color:var(--muted)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:17px 0 24px;font-size:.81rem;color:var(--muted)}footer .link{font-size:.81rem}
+.screen,.result,.report{max-width:740px;margin:42px auto 60px}.result{max-width:925px}
+.screen h1,.result h1,.report h1{font:700 clamp(1.7rem,3.1vw,2.45rem)/1.45 var(--serif);margin:12px 0}
+.question-box,.report-access{background:linear-gradient(135deg,#fffdf8,#fffaf2);border-radius:23px;box-shadow:7px 18px 42px -24px #81552e67}
+.question-box{padding:30px clamp(20px,4vw,42px);margin-top:20px}.q-head,.q-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.q-head{color:var(--muted);font-size:.93rem}.progress{height:6px;margin:12px 0;background:#e9ddcc;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--rose))}
+.options{display:grid;gap:9px;margin:24px 0}.option,.gender{border:0;border-radius:12px;background:#f6f0e6}.option{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:13px 15px;font:1rem/1.65 var(--sans)}.option:hover,.gender:hover{background:#f1e4d0}.option.selected{background:#efddc8;box-shadow:inset 3px 0 0 #995e38}.option .letter{display:grid;place-items:center;flex:none;background:#fffaf1;border-radius:50%;width:30px;height:30px;font:650 .86rem var(--sans);color:#78583d}.option.selected .letter{background:#765339;color:white}.q-actions{margin-top:24px}
+.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:27px 0}.gender{padding:24px 10px;background:#f4e9d8}.gender:nth-child(2){background:#f4e6df}.gender b{display:block;font:680 1.45rem var(--sans)}.gender small{display:block;margin-top:6px;font-size:.91rem;color:var(--muted)}
+.result-head{margin-bottom:18px}.result-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.poster{display:block;width:100%;border-radius:12px;box-shadow:8px 18px 34px -17px #70472e73}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.result-copy .actions{margin:18px 0 28px}.save-heading,.report-access h2,.report h2,dialog h2{font:670 1.37rem/1.45 var(--sans);margin:0 0 9px}.result-copy>.subtle{margin:6px 0}.report-access{padding:25px;background:linear-gradient(130deg,#f6e7dc,#f6eee1)}.report-access ul,.info-list{padding-left:1.22em}.report-access li,.info-list li{margin-bottom:8px}.report-access button{width:100%}.report-access small{display:block;margin-top:8px}
+dialog{width:min(92vw,470px);border:0;border-radius:19px;padding:24px;background:var(--surface);color:var(--ink);max-height:89dvh;overflow:auto;box-shadow:8px 20px 64px #3e2b1f38}dialog::backdrop{background:#38291d86}.dismiss{display:block;margin:-4px 0 8px auto}.popup-poster{max-width:330px;margin:13px auto}
+.report section{border-top:1px solid var(--line);padding:25px 0 10px}.report p{line-height:1.85}.report .actions{margin:18px 0}
+.wait{min-height:60vh;display:grid;justify-items:center;align-content:center;text-align:center}.wait h1{font:700 1.6rem var(--serif)}.loading-bar{height:6px;width:95px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--rose))}
+#notice{position:fixed;bottom:17px;left:50%;transform:translateX(-50%);background:#49392c;padding:10px 17px;color:white;max-width:92vw;z-index:4;border-radius:8px}#notice:empty{display:none}
+
+@media(max-width:920px){.bar-inner,main,footer{width:calc(100% - 52px)}}
+@media(max-width:680px){
+  .bar-inner,main,footer{width:calc(100% - 32px)}.bar-inner{height:58px}
+  .screen,.result,.report{margin:24px auto 36px}.question-box{padding:21px 15px;margin-top:13px;border-radius:17px}.result-layout{grid-template-columns:1fr;gap:25px}.poster{max-width:420px;margin:auto}
+  .result-copy .actions>*{flex-grow:1}.option{padding:12px;gap:11px}
+  footer{flex-wrap:wrap}.help{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+:root{--paper:#faf6ed;--ink:#3d3027;--gold:#996332;--rose:#ae5f65;--english:Georgia,"Times New Roman",serif}
+body.on-cover{background:#f2eadd;padding-top:clamp(16px,3.1vw,44px)}
+.on-cover .topbar,body:not(.on-cover) #foot-help{display:none}
+.on-cover main,.on-cover footer{width:min(1130px,calc(100% - 72px))}
+.cover{
+  --rule:#bca88d;
+  position:relative;isolation:isolate;
+  padding:26px clamp(32px,4.1vw,62px) 23px;
+  background:radial-gradient(ellipse at 82% 30%,#fffdf8 2%,transparent 59%),var(--paper);
+  box-shadow:0 16px 42px -28px #6e4d2d59;
+}
+.cover::before{content:"";pointer-events:none;position:absolute;inset:11px;border:1px solid var(--rule)}
+.issue,.folio,.english{font-family:var(--english);color:#59483a}
+.issue{display:flex;justify-content:space-between;align-items:center;font-size:.89rem;letter-spacing:.16em;padding:8px 0 15px;border-bottom:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"copy samples" "action samples";align-items:center;padding:clamp(26px,3.4vw,51px) 0 24px;gap:12px 20px}
+.hero-copy{grid-area:copy;padding-left:3.5%;align-self:end}
+.english{font-size:clamp(1.12rem,1.65vw,1.4rem);font-style:italic;margin:0 0 22px}
+.hero h1{margin:0;font:700 clamp(2.3rem,5.38vw,4.37rem)/1.24 var(--serif);letter-spacing:.01em;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.accent-row{display:flex;gap:38px;align-items:center;margin:20px 0 10px}
+#cover-art{width:clamp(106px,12.4vw,157px);height:auto}
+.seal{border:1px solid #ab655c;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#9d534f;transform:rotate(-8deg);border-radius:50%;width:102px;height:83px;flex:none}
+.seal b{font:italic 2.17rem/.94 var(--english)}.seal span{font:500 .82rem/1.2 var(--sans);letter-spacing:.03em}
+.cover-action{grid-area:action;text-align:center;justify-self:start;margin-left:3.5%;align-self:start}
+.hero-cta{padding:14px 44px;min-width:232px;min-height:54px;background:#49362b;font-size:1.1rem;letter-spacing:.12em}
+.hint{font-size:.89rem;color:#775d4c;margin:10px 0 0;letter-spacing:.05em}
+.folio{font-size:1rem;font-style:italic;display:flex;gap:20px;align-items:center}
+.folio:before,.folio:after{content:"";background:var(--rule);height:1px;flex:1}
+.showcase{grid-area:samples;min-width:0;display:flex;align-items:center;flex-direction:column;padding:0 15px}
+.deck{width:min(79%,324px);position:relative;aspect-ratio:3/4;isolation:isolate;margin:22px 0 35px}
+.sample{position:absolute;inset:0;padding:0;border:0;box-shadow:6px 13px 27px -10px #5b433456;background:#fffeff;transition:transform .22s ease;overflow:hidden;border-radius:3px}
+.sample img{display:block;width:100%;height:100%}
+.sample.depth-0{z-index:3;transform:rotate(-3deg)}
+.sample.depth-1{z-index:2;transform:translate(10%,3%) rotate(6deg)}
+.sample.depth-2{z-index:1;transform:translate(-10%,-1%) rotate(-10deg)}
+@media(hover:hover){.sample.depth-0:hover{transform:translateY(-4px) rotate(-2deg)}}
+.deck-controls{width:min(84%,324px);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.88rem}
+.deck-controls b{color:var(--ink);font-weight:500;margin-left:.45em;font-variant-numeric:tabular-nums}
+.on-cover footer{border:0}.utility{display:flex;gap:19px;align-items:center}.poster{border-radius:4px}
+
+.report section{padding-top:34px;scroll-margin-top:12px}.report h2{font:700 1.7rem/1.52 var(--serif);color:#784c2c}
+.report h3{margin:1.6em 0 .5em;line-height:1.65;font-size:1.2rem}.report h4{font-size:1rem;font-weight:650;color:#895849;margin:1.2em 0 .6em}.report p{line-height:1.95;margin:.6em 0 1.1em}
+.toc{margin:16px 0 28px;padding:12px 18px;background:#fffaf0;border-radius:10px}.toc summary{cursor:pointer}.toc a{color:#734c2d;display:block;font-size:.95rem;padding:.3em 0}
+@media(max-width:940px){
+  .on-cover main,.on-cover footer{width:calc(100% - 34px)}.hero{gap:10px 7px}.showcase{padding:0 6px}.hero-copy{padding-left:0}.cover-action{margin-left:0}.hero-cta{min-width:205px}.accent-row{margin:16px 0 10px;gap:24px}.seal{width:93px;height:77px}
+}
+@media(max-width:700px){
+  body.on-cover{padding-top:10px}.on-cover main,.on-cover footer{width:calc(100% - 20px)}.cover{padding:16px 22px 15px}.cover::before{inset:6px}
+  .issue{font-size:clamp(.68rem,2.96vw,.82rem);letter-spacing:.065em;white-space:nowrap;padding:4px 0 9px}
+  .hero{display:flex;flex-direction:column;padding:12px 0 14px;gap:13px;position:relative}
+  .hero-copy{width:100%;text-align:center}.english{font-size:1.02rem;margin:0 0 11px}
+  .hero h1{font-size:clamp(2.03rem,10.25vw,3.05rem);line-height:1.16;letter-spacing:.025em}
+  .accent-row{position:absolute;inset:0;pointer-events:none;margin:0;z-index:4;display:block}
+  .seal{position:absolute;right:1%;top:30%;width:clamp(68px,19vw,89px);height:clamp(61px,16vw,80px);gap:1px;background:#faf4e9;transform:rotate(9deg);box-shadow:1px 3px 6px #50341311}
+  .seal b{font-size:1.72rem}.seal span{font-size:.7rem}
+  #cover-art{position:absolute;width:min(22vw,100px);bottom:26%;left:-1%;transform:rotate(-10deg);filter:drop-shadow(1px 1px 3px #fff8ed)}
+  .showcase{width:100%;padding:0}.deck{width:clamp(170px,50vw,244px);margin:13px 0 18px}.deck-controls{width:min(82%,280px);font-size:.84rem}
+  .cover-action{width:100%;align-self:center;z-index:5}.hero-cta{width:min(84%,286px);padding:12px 22px;min-height:48px;font-size:1rem}.hint{font-size:.85rem;margin:7px 0 0}
+  .folio{font-size:.93rem;gap:12px}.on-cover footer{justify-content:center;flex-direction:column;gap:3px;padding:12px 0 18px}
+
+}
+@media(max-width:360px){.cover{padding-inline:17px}.issue{letter-spacing:.035em}.seal{right:-1%}#cover-art{left:-2%;width:63px}}
+
+#notice{pointer-events:none}
+
+.utility{flex-wrap:wrap;justify-content:center;column-gap:15px}
+@media(max-width:430px){footer{justify-content:center}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="bar-inner"><button class="product-name" id="brand" aria-label="择偶定位上限测评，返回首页">择偶定位上限测评</button><button class="help" id="help">测评说明</button></div></header>
+<main id="app" tabindex="-1"></main>
+<footer><span>本测试仅供娱乐参考，不构成婚恋建议</span><span class="utility"><button class="link" id="foot-help">测评说明</button></span></footer>
+<dialog id="modal" aria-labelledby="dialog-title"><button id="dismiss" class="dismiss" aria-label="关闭">关闭</button><div id="dialog-content"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script>
+const COPY = {
+ "questions": {
+  "Q1": {
+   "text": "如果按大家常说的打分标准，认真照照镜子，你觉得自己的颜值属于哪一档？",
+   "options": {
+    "F": [
+     {
+      "text": "5分及以下（正常人）",
+      "dim": 0,
+      "points": 4
+     },
+     {
+      "text": "5-6分（正常人偏小美）",
+      "dim": 0,
+      "points": 5
+     },
+     {
+      "text": "6分（标准小美）",
+      "dim": 0,
+      "points": 6
+     },
+     {
+      "text": "6-7分（小美偏中美）",
+      "dim": 0,
+      "points": 7
+     },
+     {
+      "text": "7分（标准中美）",
+      "dim": 0,
+      "points": 8
+     },
+     {
+      "text": "7-8分（中美偏大美）",
+      "dim": 0,
+      "points": 9
+     },
+     {
+      "text": "8分及以上（顶美）",
+      "dim": 0,
+      "points": 10
+     }
+    ],
+    "M": [
+     {
+      "text": "5分及以下（正常人）",
+      "dim": 0,
+      "points": 4
+     },
+     {
+      "text": "5-6分（正常人偏小帅）",
+      "dim": 0,
+      "points": 5
+     },
+     {
+      "text": "6分（标准小帅）",
+      "dim": 0,
+      "points": 6
+     },
+     {
+      "text": "6-7分（小帅偏中帅）",
+      "dim": 0,
+      "points": 7
+     },
+     {
+      "text": "7分（标准中帅）",
+      "dim": 0,
+      "points": 8
+     },
+     {
+      "text": "7-8分（中帅偏大帅）",
+      "dim": 0,
+      "points": 9
+     },
+     {
+      "text": "8分及以上（顶帅）",
+      "dim": 0,
+      "points": 10
+     }
+    ]
+   }
+  },
+  "Q2": {
+   "text": "目前的家庭背景情况更贴近哪一条？",
+   "options": {
+    "both": [
+     {
+      "text": "主要靠自己打拼，家庭无负担",
+      "dim": 1,
+      "points": 1
+     },
+     {
+      "text": "小康托底，家里能帮衬几十万级首付或应急支持（小A7以内）",
+      "dim": 1,
+      "points": 2
+     },
+     {
+      "text": "殷实助力，实际能落到你身上的首付或资产在百万到数百万级（A7–A8区间）",
+      "dim": 1,
+      "points": 3
+     },
+     {
+      "text": "底盘很厚，家里能实际给到你支配的资产或支持达到千万级以上（高阶A8–A9及以上）",
+      "dim": 1,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q3": {
+   "text": "家庭是否能带来助力？",
+   "options": {
+    "both": [
+     {
+      "text": "父母比较节俭，未来养老或弟弟妹妹大概率需要我多分担一些",
+      "dim": 1,
+      "points": 1
+     },
+     {
+      "text": "父母有退休金和医保，基本自给自足，但平时花钱比较省，大事才出钱",
+      "dim": 1,
+      "points": 2
+     },
+     {
+      "text": "家里条件不错但平时管得严，大钱愿意托底，小钱平时不太给零花",
+      "dim": 1,
+      "points": 3,
+      "tag": "现金流偏紧"
+     },
+     {
+      "text": "父母退休无忧且花钱大方，不仅能兜底，平时也会主动补贴我的生活",
+      "dim": 1,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q4": {
+   "text": "平日里相处时，家庭氛围是否和睦？",
+   "options": {
+    "both": [
+     {
+      "text": "关系比较紧张，或分开后依然互相消耗，我夹在中间挺累的",
+      "dim": 1,
+      "points": 1
+     },
+     {
+      "text": "表面完整但平时各过各的，家里不太聊感情，沟通成本有点高",
+      "dim": 1,
+      "points": 2
+     },
+     {
+      "text": "父母虽然离异或聚少离多，但各自很拎得清，对我的爱和支持没打折",
+      "dim": 1,
+      "points": 3
+     },
+     {
+      "text": "家庭氛围挺松弛和睦，父母感情稳定，家里遇到事能商量着一起扛",
+      "dim": 1,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q5": {
+   "text": "你的第一学历是什么？",
+   "options": {
+    "both": [
+     {
+      "text": "大专及以下，或者更早步入社会靠实践闯出来",
+      "dim": 2,
+      "points": 1
+     },
+     {
+      "text": "普通本科（民办/二本/普通一本）",
+      "dim": 2,
+      "points": 2
+     },
+     {
+      "text": "重点一本 / 211 / 双一流或同档次海外院校",
+      "dim": 2,
+      "points": 3
+     },
+     {
+      "text": "985 / 头部顶尖院校或全球排名前列的海外名校",
+      "dim": 2,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q6": {
+   "text": "未来3-5年，你打算在哪个城市生活和发展？",
+   "options": {
+    "both": [
+     {
+      "text": "三四线及以下城市，生活节奏舒服，但优质机会和圈子相对有限",
+      "dim": 3,
+      "points": 1
+     },
+     {
+      "text": "新一线或强二线城市，自己打拼为主，正慢慢扎根",
+      "dim": 3,
+      "points": 2
+     },
+     {
+      "text": "一线城市打拼（北上广深），收入天花板高，但生活成本和压力也不小",
+      "dim": 3,
+      "points": 3
+     },
+     {
+      "text": "一线或新一线城市，且父母在当地有一定根基、房产或人脉存量",
+      "dim": 3,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q7": {
+   "text": "你目前的房车情况是哪一种？",
+   "options": {
+    "both": [
+     {
+      "text": "无房无车",
+      "dim": 3,
+      "points": 1
+     },
+     {
+      "text": "无房有车",
+      "dim": 3,
+      "points": 2
+     },
+     {
+      "text": "有房无车",
+      "dim": 3,
+      "points": 3
+     },
+     {
+      "text": "有房有车",
+      "dim": 3,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q8": {
+   "text": "先聊聊现在的感情状态，你目前处于哪个阶段呢？",
+   "options": {
+    "both": [
+     {
+      "text": "一直单身，或者只有过很短的暧昧经历，实战经验不多",
+      "dim": 5,
+      "points": 1
+     },
+     {
+      "text": "目前单身，谈过1段以上认真恋爱（或刚结束上一段还在缓神）",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "有正在接触或暧昧的人，但关系还没完全定下来",
+      "dim": 5,
+      "points": 2
+     },
+     {
+      "text": "有稳定交往的对象，正在考虑往更长远的方向走",
+      "dim": 5,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q9a": {
+   "text": "回头看过去的感情或单身经历，你觉得最容易卡住你的点是什么？",
+   "options": {
+    "F": [
+     {
+      "text": "容易被一开始的氛围和嘴甜吸引，等冷静下来才发现对方压根没想认真走下去",
+      "dim": 5,
+      "points": 1,
+      "tag": "易遇短择"
+     },
+     {
+      "text": "圈子太小、懒得出门社交，虽然想谈但大部分时间都在宅着等缘分",
+      "dim": 5,
+      "points": 2,
+      "tag": "样本太少"
+     },
+     {
+      "text": "对方条件其实还行，但总觉得差了点“心动”或不够完美，于是拖着拖着就没下文了",
+      "dim": 5,
+      "points": 3,
+      "tag": "阈值偏高"
+     },
+     {
+      "text": "很清楚自己要什么，上一段结束主要是现实节奏或规划不一致，分开得挺体面",
+      "dim": 5,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "追的时候特别上头、花钱花时间都很猛，真在一起后反而觉得累，关系慢慢冷掉",
+      "dim": 5,
+      "points": 1,
+      "tag": "前置透支"
+     },
+     {
+      "text": "工作圈子男生多、平时不爱主动搭话，认识新女生的渠道实在太少",
+      "dim": 5,
+      "points": 2,
+      "tag": "样本太少"
+     },
+     {
+      "text": "遇到的女生要么不够心动、要么觉得对方要求太高，聊着聊着就放弃了",
+      "dim": 5,
+      "points": 3,
+      "tag": "预期失衡"
+     },
+     {
+      "text": "对自己现阶段想要什么样的关系很清醒，之前分开主要是现实步调不一致",
+      "dim": 5,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q10a": {
+   "text": "在深夜emo时或者家里开始催婚的时候，你通常会怎么处理？",
+   "options": {
+    "both": [
+     {
+      "text": "越想越内耗，可能会整晚睡不着，甚至忍不住发脾气或对亲近的人摆冷脸",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "表面装作无所谓，其实心里憋着一股劲，刷手机、吃顿好的硬扛过去",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "找信得过的朋友吐槽两句，倾诉完睡一觉，第二天基本就能满血复活",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "挺擅长给自己做心理建设，会顺手把焦虑拆成一件明天能做的小事，很快稳住情绪",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q9b": {
+   "text": "细细感受一下现在这段关系，你们目前的相处更像哪种状态？",
+   "options": {
+    "F": [
+     {
+      "text": "平时挺甜，但总觉得他不太主动带你见朋友、也不太聊以后的打算，一提未来就打哈哈",
+      "dim": 5,
+      "points": 1,
+      "tag": "短择信号"
+     },
+     {
+      "text": "刚认识时他非常热情大方，确定关系后明显冷淡了不少，或者花销开始算得很细",
+      "dim": 5,
+      "points": 2,
+      "tag": "落差信号"
+     },
+     {
+      "text": "整体还算稳，只是两个人对什么时候定下来、在哪里生活，还没完全对齐",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "双方互相介绍给了核心圈子，见面频率稳定，也在认真把彼此放进未来规划里",
+      "dim": 5,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "聊天见面都挺开心，但你其实还没想好要不要跟她走长远，先处着看",
+      "dim": 5,
+      "points": 1,
+      "tag": "节奏模糊"
+     },
+     {
+      "text": "感觉自己在不断迁就和付出，但对她的真实想法还是摸不准，有点患得患失",
+      "dim": 5,
+      "points": 2,
+      "tag": "投入失衡"
+     },
+     {
+      "text": "感情基础不错，目前主要卡在现实条件、异地或双方家庭的磨合上",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "两个人节奏很同步，彼此公开透明，也在脚踏实地往长久的方向推进",
+      "dim": 5,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q10b": {
+   "text": "上一次和对方意见不合或闹小别扭时，你的第一反应更像哪一种？",
+   "options": {
+    "F": [
+     {
+      "text": "情绪上头很难忍，容易说气话或者直接冷战，心里想着“看他到底在不在乎我”",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "嘴上说“没事”，但明显能看出来不高兴，希望他自己能猜到并来哄",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "会先各自冷静半小时，等气消了再把委屈和诉求直接讲清楚",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "尽量就事论事不翻旧账，说完自己的感受也会问问他的想法，把问题翻篇",
+      "dim": 4,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "觉得讲不通就烦，容易直接硬顶回去，或者干脆沉默消失等她自己消气",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "怕吵架所以先糊弄着道歉，但心里其实没服气，下次遇到还是会炸",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "先稳住局面不火上浇油，等双方情绪降下来再好好复盘怎么解决",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "能先接住她的情绪，再温和表达自己的底线，很少让小事拖成隔夜仇",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q11": {
+   "text": "你目前的工作平台和收入状态，更接近下面哪一种？",
+   "options": {
+    "both": [
+     {
+      "text": "体制内、国央企、高校医院或大厂核心岗位，平台稳且体面",
+      "dim": 2,
+      "points": 4
+     },
+     {
+      "text": "成长型企业或专业赛道（金融/科技/律所/设计等），收入不错且在往上走",
+      "dim": 2,
+      "points": 3
+     },
+     {
+      "text": "普通民营企业上班族，工作稳定够生活，但涨薪和晋升空间不算大",
+      "dim": 2,
+      "points": 2
+     },
+     {
+      "text": "自由职业、创业探索、在读或刚换赛道，目前收入还在爬坡或波动期",
+      "dim": 2,
+      "points": 1
+     }
+    ]
+   }
+  },
+  "Q12a": {
+   "text": "如果有一天离开现在这家单位或平台，你心里最有底气的是什么？",
+   "options": {
+    "both": [
+     {
+      "text": "挺依赖现在这个平台和抬头，换个环境确实有点没底",
+      "dim": 2,
+      "points": 1,
+      "tag": "平台光环"
+     },
+     {
+      "text": "靠着资历和过往背书，找份平替工作不难，但很难再往上跳一级",
+      "dim": 2,
+      "points": 2
+     },
+     {
+      "text": "手里有实打实的专业技能或业绩，去同类市场依然抢手",
+      "dim": 2,
+      "points": 3
+     },
+     {
+      "text": "既有平台积累，又有随时能独立变现的能力或人脉，进退都很从容",
+      "dim": 2,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q12b": {
+   "text": "聊到未来3年的职业规划，你现在有比较明确的方向了吗？",
+   "options": {
+    "both": [
+     {
+      "text": "还没太想清楚，目前先把手头这份活干着，走一步看一步",
+      "dim": 2,
+      "points": 1
+     },
+     {
+      "text": "心里有换赛道或考证提升的想法，只是行动力还没完全跟上",
+      "dim": 2,
+      "points": 2
+     },
+     {
+      "text": "已经在默默攒经验、学技能或做副业，能看到慢慢变好的苗头",
+      "dim": 2,
+      "points": 3
+     },
+     {
+      "text": "路径很清晰，收入或个人品牌已经在肉眼可见地起量，后劲很足",
+      "dim": 2,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q13": {
+   "text": "抛开家里不谈，你平时的个人花销和存款安全感怎么样？",
+   "options": {
+    "both": [
+     {
+      "text": "基本月光，遇到突发花销会有点紧，不太敢随便停下来",
+      "dim": 3,
+      "points": 1
+     },
+     {
+      "text": "消费挺克制，每个月能固定攒下一笔钱，手里有小额存款兜底",
+      "dim": 3,
+      "points": 2
+     },
+     {
+      "text": "花钱比较随性，喜欢为美食、旅行和变美买单，手头够用但存得不算多",
+      "dim": 3,
+      "points": 3,
+      "tag": "消费端涨见识"
+     },
+     {
+      "text": "个人现金流很宽裕，既能保证体面的生活品质，每年也有可观的结余和理财",
+      "dim": 3,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q14a": {
+   "text": "平时自己过日子挺务实的，如果遇到很喜欢的人，你在付出上会是什么风格？",
+   "options": {
+    "F": [
+     {
+      "text": "我觉得男生主动多花点是应该的，我主要负责把自己收拾漂亮、陪他开心",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "刚认识会先观望，确认他对我足够大方用心后，我才会慢慢回礼",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "大头可以让他来，但平时喝奶茶、送小礼物、过节回礼我都会记在心里",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "只要他值得，我不仅愿意情绪上托举他，也会在他需要时实实在在帮衬",
+      "dim": 4,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "钱要花在刀刃上，没确定结婚前，日常约会我还是更倾向 AA 或控制预算",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "追求期愿意咬牙多花点，但如果觉得她不够回应，我很快就会把投入收回来",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "平时自己省着点没关系，但带她吃饭、过节准备礼物我愿意尽量体面大方",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "很愿意为真正喜欢的人花钱花心思，在她这里算账太细反而没意思",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q15a": {
+   "text": "如果遇到一个很合拍、但目前物质条件稍微弱一点的人，你会怎么想？",
+   "options": {
+    "F": [
+     {
+      "text": "现实点说很难接受，结婚还是要看眼前已经落袋的条件，不能赌未来",
+      "dim": 5,
+      "points": 2
+     },
+     {
+      "text": "要看“弱一点”是多少：如果性格好、肯上进、家庭没拖累，我可以一起攒",
+      "dim": 5,
+      "points": 4
+     },
+     {
+      "text": "嘴上说看人品，真到见父母谈房车那一步，心里还是会打退堂鼓",
+      "dim": 5,
+      "points": 1,
+      "tag": "言行割裂"
+     },
+     {
+      "text": "只要他长相和情绪价值特别戳我，物质条件我可以大幅度放低要求",
+      "dim": 5,
+      "points": 3
+     }
+    ],
+    "M": [
+     {
+      "text": "女生家境普通完全没关系，只要她人好、漂亮、好相处，我愿意多扛一些",
+      "dim": 5,
+      "points": 4
+     },
+     {
+      "text": "希望双方至少门当户对，差距太大的话，以后生活压力全压在我身上会很累",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "我希望对方既能提供高颜值情绪价值，家里最好也能帮衬一点，少奋斗几年",
+      "dim": 5,
+      "points": 1,
+      "tag": "全都要"
+     },
+     {
+      "text": "不太看她家里有没有钱，但看重她有没有独立挣钱、把日子过好的能力",
+      "dim": 5,
+      "points": 2
+     }
+    ]
+   }
+  },
+  "Q14b": {
+   "text": "你平时挺懂得享受生活的，在亲密关系里，你在消费和付出上更偏向哪种状态？",
+   "options": {
+    "F": [
+     {
+      "text": "我自己平时消费就不低，所以希望另一半能稳稳接住甚至拉高我的生活水准",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "我可以自己买单，但如果男生在这方面比我抠搜，我瞬间就会下头",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "喜欢那种互相大方、不斤斤计较的感觉，你请吃大餐，我就顺手买好电影票和伴手礼",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "很乐意花钱和花心思给对方制造惊喜，看到他开心我比自己买东西还爽",
+      "dim": 4,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "我更舍得给自己买装备、搞爱好，给女生花钱会先评估值不值得",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "恋爱里花钱买开心没问题，但我不太喜欢单向付出，希望她也能懂我的辛苦",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "一起吃好的、玩好的，账单我主动来付很正常，能让她过得舒服挺有成就感的",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "平时大方又有分寸，会用心记她的喜好，把钱花到她心坎上",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q15b": {
+   "text": "如果遇到一个外形亮眼、聊天很开心，但实际付出上比较计较的人，你会怎么做？",
+   "options": {
+    "F": [
+     {
+      "text": "哪怕有点不舒服，但因为实在太喜欢他的脸和氛围感，可能会忍不住继续给机会",
+      "dim": 5,
+      "points": 1,
+      "tag": "易被情绪拿捏"
+     },
+     {
+      "text": "心里先扣分，开始默默观察他到底是对所有人都这样，还是只对我保留",
+      "dim": 5,
+      "points": 2
+     },
+     {
+      "text": "很快就能看穿，享受当下开心可以，但绝对不会把他当成长期托付的对象",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "利他性太低的人长久不了，基本两三次接触确认后就会果断止损",
+      "dim": 5,
+      "points": 4
+     }
+    ],
+    "M": [
+     {
+      "text": "只要她够好看、带出去有面子，多花点钱、多哄着点我也认了",
+      "dim": 5,
+      "points": 2
+     },
+     {
+      "text": "刚开始上头能忍，时间一长就会觉得心累，甚至怀疑自己是不是备胎",
+      "dim": 5,
+      "points": 1,
+      "tag": "单向消耗"
+     },
+     {
+      "text": "能分清“短期谈着开心”和“长期过日子”的区别，不会轻易被牵着鼻子走",
+      "dim": 5,
+      "points": 3
+     },
+     {
+      "text": "很看重双向奔赴，发现对方只索取不回馈，无论条件多好都会及时抽身",
+      "dim": 5,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q16": {
+   "text": "在熟悉的朋友眼里，和你待在一起最让人舒服的地方是什么？",
+   "options": {
+    "both": [
+     {
+      "text": "我很会照顾人情绪，大家有烦恼都爱找我倾诉，属于“温柔托底型”",
+      "dim": 4,
+      "points": 4
+     },
+     {
+      "text": "我嘴甜、会接梗、能活跃气氛，跟我在一起基本不会冷场",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "我边界感清晰、独立有主见，从不无理取闹，相处起来省心不粘人",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "我慢热但真诚，不太会说漂亮话，属于日久见人心的实在派",
+      "dim": 4,
+      "points": 1
+     }
+    ]
+   }
+  },
+  "Q17a": {
+   "text": "如果一段关系里长期都是你在主动迁就和照顾情绪，时间久了你会怎么反应？",
+   "options": {
+    "both": [
+     {
+      "text": "很容易委屈自己硬撑，直到某天彻底攒够失望，一声不吭直接断崖式离开",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "嘴上继续笑着配合，但心里开始偷偷记账，情绪价值越给越敷衍",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "会找机会温和地提醒对方“我也需要被照顾”，看{对方}有没有调整的意愿",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "很懂得保护自己的能量，给出善意的同时也有底线，从不靠讨好去换留下来",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q17b": {
+   "text": "你平时比较独立慢热，当另一半比较黏人、需要频繁给情绪回应时，你会有什么感受？",
+   "options": {
+    "both": [
+     {
+      "text": "会觉得特别窒息，甚至想逃，实在装不出那种腻歪的样子",
+      "dim": 4,
+      "points": 1
+     },
+     {
+      "text": "知道对方是在乎我，但嘴笨不知道怎么哄，经常好心办坏事",
+      "dim": 4,
+      "points": 2
+     },
+     {
+      "text": "虽然不是天生嘴甜，但愿意用实际行动（比如报备、接送、帮解决问题）给足安全感",
+      "dim": 4,
+      "points": 3
+     },
+     {
+      "text": "愿意为了喜欢的人多走一步，慢慢学着把心里的在意直接说出口",
+      "dim": 4,
+      "points": 4
+     }
+    ]
+   }
+  },
+  "Q18": {
+   "text": "如果现实里只能做个二选一，你更倾向于选哪一边？",
+   "options": {
+    "F": [
+     {
+      "text": "家境和赚钱能力很稳，能给足现实底气，但长相普通、不太会说浪漫情话",
+      "value": "稳盘务实"
+     },
+     {
+      "text": "外形亮眼、特别懂你、情绪价值拉满，但目前物质底盘还在爬坡，未来要一起打拼",
+      "value": "心动共鸣"
+     }
+    ],
+    "M": [
+     {
+      "text": "颜值身材很戳你、带出去特别亮眼，但有点小脾气，需要你多花心思和成本去哄",
+      "value": "颜值优先"
+     },
+     {
+      "text": "外形顺眼耐看，情绪极度稳定、顾家又贴心，家里和事业都能帮你稳住大后方",
+      "value": "省心持家"
+     }
+    ]
+   }
+  },
+  "Q19": {
+   "text": "把目光放到未来2年，下面哪种感情节奏更符合你现在的心境？",
+   "options": {
+    "F": [
+     {
+      "text": "宁缺毋滥，宁愿多花时间筛选、踮脚够一够更高配置的男生，绝不为了结婚将就",
+      "value": "冲高上限"
+     },
+     {
+      "text": "更看重落地和确定性，希望尽快找到一个条件适配、真心想推进婚姻的人稳稳过日子",
+      "value": "务实落地"
+     }
+    ],
+    "M": [
+     {
+      "text": "现阶段更想多看多接触，先享受高质量的恋爱体验，不急着马上被婚姻框死",
+      "value": "冲高上限"
+     },
+     {
+      "text": "不想再折腾无效恋爱了，想找一个三观合、能一起踏实安家的伴侣尽快定下来",
+      "value": "务实落地"
+     }
+    ]
+   }
+  }
+ },
+ "profiles": {
+  "F1-A-E": {
+   "title": "稳健顾家型",
+   "text": "26–32岁、身形匀称干干净净的正常人偏小帅，在国企或稳定行业拿着踏实薪水，做事靠谱有规划、情绪稳重很顾家。"
+  },
+  "F1-A-I": {
+   "title": "踏实暖居型",
+   "text": "25–31岁、眉眼温和显亲切的正常人偏小帅，在本地规范企业稳定发展，极懂照顾伴侣感受、生活自理能力强且很会过日子。"
+  },
+  "F1-B-E": {
+   "title": "务实上升型",
+   "text": "25–30岁、轮廓利落显精神的小帅，在成长型行业年薪20–30万左右，目标感强肯吃苦，正稳稳走在攒家底的上升通道里。"
+  },
+  "F1-B-I": {
+   "title": "锐气潜力型",
+   "text": "24–29岁、眼神明亮有书卷气的小帅，在专业技术或新兴赛道快速成长，学习力和执行力拉满，是越往后越值钱的潜力股。"
+  },
+  "F1-C-E": {
+   "title": "温柔陪伴型",
+   "text": "24–29岁、笑起来很亲切的清秀小帅，收入稳定够过精致小日子，耐心十足懂得哄人，能给你满满的情绪安抚和日常偏爱。"
+  },
+  "F1-C-I": {
+   "title": "默契治愈型",
+   "text": "25–30岁、穿搭干净舒适的清秀小帅，工作体面不内耗，共情力和沟通深度出众，是能跟你从深夜聊到天亮的灵魂队友。"
+  },
+  "F1-D-E": {
+   "title": "氛围吸睛型",
+   "text": "23–28岁、身高挺拔、衣品出众的标准小帅，在创意或商业领域收入有弹性，很懂审美与约会仪式感，走在一起回头率不错。"
+  },
+  "F1-D-I": {
+   "title": "灵动趣聊型",
+   "text": "23–28岁、气质清爽带点少年感的标准小帅，在互联网或文化赛道有稳定成长，脑洞大幽默风趣，总能把平淡日子过得有滋有味。"
+  },
+  "F2-A-E": {
+   "title": "安稳托底型",
+   "text": "28–34岁、气质沉稳得体的清秀小帅，体制内中层或大厂资深岗，年薪30–50万且本地有房，处事周全有担当、能把家庭托得很稳。"
+  },
+  "F2-A-I": {
+   "title": "儒雅省心型",
+   "text": "27–33岁、谈吐温和、身形清爽的小帅，在高校、医疗或优质国央企稳定领薪，情绪极其平和、边界感清晰，是长辈和朋友都赞不绝口的类型。"
+  },
+  "F2-B-E": {
+   "title": "高潜实干型",
+   "text": "27–33岁、身材管理在线的小帅偏中帅，在科技、金融或专业赛道年薪40–60万，商业直觉敏锐、抗压能扛事，眼界和资产都在稳步扩容。"
+  },
+  "F2-B-I": {
+   "title": "锋锐成长型",
+   "text": "26–32岁、眉目利落、气场干练的小帅偏中帅，名校背景加头部平台核心岗，年薪40万上下，思维通透逻辑极强，极欣赏能并肩对话的聪明伴侣。"
+  },
+  "F2-C-E": {
+   "title": "质感合拍型",
+   "text": "26–31岁、干净清爽、衣品在线的小帅偏中帅，在大厂或优质平台年薪30万左右，既舍得为你花心思又懂分寸，恋爱和过日子体验都在线。"
+  },
+  "F2-C-I": {
+   "title": "松弛同频型",
+   "text": "26–32岁、笑容松弛、气质耐看的小帅偏中帅，收入体面且生活节奏健康，情商高从不冷战，能接住你的小情绪也能和你一起把日子过热乎。"
+  },
+  "F2-D-E": {
+   "title": "明朗亮眼型",
+   "text": "25–30岁、眉眼立体、回头率很高的标准中帅，在热门赛道或自由专业领域收入丰厚，大方懂浪漫、审美在线，能给足你心动感和社交面子。"
+  },
+  "F2-D-I": {
+   "title": "浪漫质感型",
+   "text": "24–30岁、轮廓俊朗、自带文艺气息的标准中帅，在设计、传媒或新兴行业年薪30万+，见识广会聊天、极懂捕捉细节，相处起来新鲜感不断。"
+  },
+  "F3-A-E": {
+   "title": "殷实稳盘型",
+   "text": "29–35岁、儒雅沉稳、仪态从容的小帅偏中帅，一线或新一线家境A7–A8托底、主业年薪50–80万，擅长家庭资产统筹，能给足你踏实丰沛的底气。"
+  },
+  "F3-A-I": {
+   "title": "书香格局型",
+   "text": "28–34岁、温润有礼、自带书卷气的小帅偏中帅，名校高管或体制内核心骨干，家风清正、年薪50万+，格局开阔极尊重伴侣，是极佳的长期人生合伙人。"
+  },
+  "F3-B-E": {
+   "title": "实力掌局型",
+   "text": "28–34岁、挺拔有气场的标准中帅，成熟创业者、金融投研或头部大厂骨干，年薪80万上下，资源整合力强、遇事果断，自带向上带飞的硬实力。"
+  },
+  "F3-B-I": {
+   "title": "精英领跑型",
+   "text": "27–33岁、气质冷峻精致的标准中帅，顶尖名校加一线核心专业赛道，年薪60–80万，认知敏锐自律极强，既能专注搞事业又懂得珍惜同频高智伴侣。"
+  },
+  "F3-C-E": {
+   "title": "质感暖男型",
+   "text": "27–33岁、清爽耐看、自律健身的标准中帅，专业领域高薪人士或优质二代，年薪50万+，既舍得大方投入又保留真诚少年感，真心奔着长久走。"
+  },
+  "F3-C-I": {
+   "title": "高智温柔型",
+   "text": "26–32岁、眉眼清俊、气质温和的标准中帅，大厂专家或专业领域佼佼者，年薪50万左右，高智商低攻击性、共情力拉满，跟你在一起毫无内耗。"
+  },
+  "F3-D-E": {
+   "title": "贵气俊朗型",
+   "text": "26–32岁、五官出众、衣品松弛的中帅偏大帅，自带体面平台或殷实家族助力、现金流宽裕，见过世面大方体面，能带你解锁更开阔的生活方式。"
+  },
+  "F3-D-I": {
+   "title": "潇洒雅痞型",
+   "text": "25–31岁、骨相立体、气质迷人的中帅偏大帅，在新锐商业或创意赛道收入亮眼，幽默松弛极富人格魅力，同时头脑清醒、聊得越深越让人上头。"
+  },
+  "F4-A": {
+   "title": "厚盘掌舵型",
+   "text": "30–37岁、儒雅从容、自带沉稳气场的标准中帅，高阶A8–A9家境或企业核心管理者，资产与现金流双厚，格局大、极其懂得经营高质量家庭。"
+  },
+  "F4-B": {
+   "title": "顶配领航型",
+   "text": "29–36岁、外形挺拔精致的中帅偏大帅，行业头部高管、投资人或成功创业者，年入百万级以上，认知维度高、资源调动能力强，自带向上带动力。"
+  },
+  "F4-C": {
+   "title": "稀缺全能型",
+   "text": "28–34岁、阳光俊朗、自律有型的中帅偏大帅，名校高薪加殷实家庭托底，能力出众却毫无傲气，情绪价值与现实托举能同时给到位。"
+  },
+  "F4-D": {
+   "title": "惊艳松弛型",
+   "text": "26–33岁、骨相优越、走到哪都亮眼的大帅，家境宽裕且自身在优势赛道站稳脚跟，审美顶级、松弛大方，既能满足心动幻想又有真实底气。"
+  },
+  "M1-A-E": {
+   "title": "温婉宜家型",
+   "text": "24–29岁、眉眼柔和、妆容清淡的正常人偏小美，工作稳定作息规律，性格温顺拎得清，很会打理生活、能给你踏实温暖的归属感。"
+  },
+  "M1-A-I": {
+   "title": "贤惠贴心型",
+   "text": "25–30岁、笑眼弯弯显亲切的正常人偏小美，在稳定行业踏实领薪，极懂体谅人、从不无理取闹，是能跟你并肩把小日子越过越顺的暖心队友。"
+  },
+  "M1-B-E": {
+   "title": "清爽上进型",
+   "text": "23–28岁、元气爱笑、穿搭利落的标准小美，在规范企业或专业岗稳定发展，独立自律有主见，花钱有规划、是能一起攒家底的靠谱伴侣。"
+  },
+  "M1-B-I": {
+   "title": "独立实干型",
+   "text": "24–29岁、气质干练大方的标准小美，在一二线成长型岗位收入稳步提升，逻辑清晰行动力强，既能照顾好自己也能在关键时刻给你出主意。"
+  },
+  "M1-C-E": {
+   "title": "甜系可人型",
+   "text": "22–27岁、五官小巧精致的标准小美，工作轻松无太大内耗，爱美会穿搭、嘴甜会夸人，待在她身边日常氛围总是轻松又治愈。"
+  },
+  "M1-C-I": {
+   "title": "治愈爱笑型",
+   "text": "23–28岁、皮肤透亮、笑容极富感染力的标准小美，有自己稳定的小事业，情绪价值拉满且懂得换位思考，总能瞬间驱散你的工作疲惫。"
+  },
+  "M1-D-E": {
+   "title": "灵动吸睛型",
+   "text": "21–26岁、身材纤细、会打扮的小美偏中美，在时尚、传媒或灵活赛道有独立收入，审美敏锐、古灵精怪，带出去很有亮眼的新鲜感。"
+  },
+  "M1-D-I": {
+   "title": "元气娇俏型",
+   "text": "22–27岁、眉眼灵动、衣品出彩的小美偏中美，在创意或互联网领域充满活力，有梗有趣好聊天，既满足审美期待又不会让你觉得高冷难懂。"
+  },
+  "M2-A-E": {
+   "title": "知性端庄型",
+   "text": "25–30岁、气质干净大方的标准小美，体制内、教师医疗或优质企业稳定岗，原生家庭和睦无负担，处事体面有分寸，是长辈和朋友都会夸的类型。"
+  },
+  "M2-A-I": {
+   "title": "温和持家型",
+   "text": "26–31岁、温润耐看、举止舒展的标准小美，在大型正规平台拿着稳健薪水，情绪极稳善解人意，对家庭规划极其清醒，能把大后方稳得妥妥帖帖。"
+  },
+  "M2-B-E": {
+   "title": "精致轻熟型",
+   "text": "26–31岁、衣品利落有质感的小美偏中美，在一二线优质平台年薪20–30万，审美与经济双独立，既能体面出席社交场合又能理性共商大事。"
+  },
+  "M2-B-I": {
+   "title": "干练同频型",
+   "text": "25–31岁、眼神清亮、气质利落的小美偏中美，重点高校毕业加成长型专业岗位，年薪25万左右，认知同频沟通高效，是你事业与生活的绝佳智囊。"
+  },
+  "M2-C-E": {
+   "title": "温柔明媚型",
+   "text": "23–28岁、皮肤白皙、笑眼弯弯的小美偏中美，收入能体面自给自足，既带得出手又懂得撒娇分寸，能同时兼顾颜值面子与踏实过日子。"
+  },
+  "M2-C-I": {
+   "title": "清甜体贴型",
+   "text": "24–29岁、五官秀气、气质温柔的小美偏中美，工作稳定体面、消费观务实，特别懂得给伴侣正向情绪托举，越长期相处越觉得捡到宝。"
+  },
+  "M2-D-E": {
+   "title": "氛围美女型",
+   "text": "22–27岁、五官立体、出片率很高的标准中美，审美出众、社交大方得体，有自己的兴趣或副业收入，走在一起回头率和情绪愉悦感都很高。"
+  },
+  "M2-D-I": {
+   "title": "俏丽灵秀型",
+   "text": "23–28岁、眉眼明媚、气质灵动的标准中美，在设计、新媒体或专业赛道表现亮眼，不仅长得好看而且头脑机灵有趣，相处起来全程高甜不无聊。"
+  },
+  "M3-A-E": {
+   "title": "书香家境型",
+   "text": "25–31岁、温润耐看、举止优雅的小美偏中美，家境A7–A8且父母开明，工作体面稳定，眼界开阔不拧巴，能在人脉和生活品质上与你双向托举。"
+  },
+  "M3-A-I": {
+   "title": "温润大家型",
+   "text": "26–32岁、气韵端方、谈吐得体的小美偏中美，重点院校出身、在优质体制或头部机构发展，情商极高懂进退，是能帮你稳住高阶生活圈的贤内助。"
+  },
+  "M3-B-E": {
+   "title": "质感精英型",
+   "text": "26–32岁、精致干练、自带气场的标准中美，名校背景加金融、科技等高薪赛道，年薪35–50万，见识广且有独立资产意识，强强联合的理想搭档。"
+  },
+  "M3-B-I": {
+   "title": "独立高智型",
+   "text": "25–31岁、清冷耐看、自带知性美的标准中美，顶尖学府或专业领域骨干，年薪35万+，思维深度和情绪稳定性双高，既能独立发光又懂温柔包容。"
+  },
+  "M3-C-E": {
+   "title": "明艳贴心型",
+   "text": "24–29岁、身材匀称、妆造亮眼的标准中美，在优质平台或自媒体有体面收入，既有让人眼前一亮的颜值，又难得地情绪稳定、懂得换位思考。"
+  },
+  "M3-C-I": {
+   "title": "娇美通透型",
+   "text": "24–29岁、五官柔美、气质干净的标准中美，工作体面无经济焦虑，活得通透真诚不作不闹，能让你同时体验到热恋的心动和归家的松弛。"
+  },
+  "M3-D-E": {
+   "title": "惊艳出众型",
+   "text": "22–28岁、五官精致、气质出挑的中美偏大美，穿搭审美在线、社交魅力极强，在创意、商业或自有赛道变现力不错，自带聚光灯般的吸引力。"
+  },
+  "M3-D-I": {
+   "title": "酷飒明朗型",
+   "text": "23–29岁、轮廓明艳、气场舒展的中美偏大美，在优势行业或个人品牌领域小有成就，率真大气不矫情，站在身边既有耀眼颜值又有十足底气。"
+  },
+  "M4-A": {
+   "title": "大家闺秀型",
+   "text": "25–32岁、气质松弛贵气的标准中美，高阶A8及以上殷实家境，受过良好教育且无生存焦虑，格局大、情商极高，是能稳稳托住高阶生活圈的伴侣。"
+  },
+  "M4-B": {
+   "title": "双高女神型",
+   "text": "26–33岁、冷艳精致、气场在线的中美偏大美，顶尖名校加高薪核心岗或优秀创业者，资产与能力双在线，头脑清醒、强强联合的绝佳拍档。"
+  },
+  "M4-C": {
+   "title": "稀缺甜美型",
+   "text": "23–29岁、皮肤状态极佳、灵动甜美的中美偏大美，家境优渥无负担、工作体面轻松，从小被爱长大所以真诚大方，颜值与松弛感双双拉满。"
+  },
+  "M4-D": {
+   "title": "顶配明艳型",
+   "text": "22–28岁、骨相绝佳、人群中一眼锁定的大美，家境宽裕或个人商业价值极高，见识广、审美顶级，站在身边就是无可替代的风景与底气。"
+  }
+ },
+ "hooks": [
+  "提醒：你手里的长板很亮眼，但有一个维度正在悄悄拖你后腿，拉低了这个上限的真实兑现率。",
+  "提醒：你整体很稳没有硬伤，但有一个关键维度还差一口气，补上它上限还能再往上抬一截。"
+ ]
+};
+
+</script><script>
+const Quiz = (() => {
+  const names = ['颜值外形','家境底盘','学历与职业发展','经济基础与城市','性格与相处方式','婚恋经历与期待'];
+  const maxima = [10,12,12,12,16,12];
+  const weights = {F:[28,22,14,12,16,8], M:[18,24,22,18,10,8]};
+  const getOptions = (q,sex) => COPY.questions[q].options[sex] || COPY.questions[q].options.both;
+  const route = (step, answers) => {
+    const fork = {9:8,10:8,12:11,14:13,15:13,17:16}[step];
+    return 'Q' + step + (fork ? (answers['Q'+fork]<2 ? 'a':'b') : '');
+  };
+  // The manuscript IDs refer to the original test routes, not the subject
+  // depicted. Keep these IDs stable for saved cards and historical statistics.
+  const catalogBySex = {F:'M', M:'F'};
+  function profileSex(key) {
+    return catalogBySex[key[0]];
+  }
+  function profileKey(sex, total, quadrant, top) {
+    const tier = total<58 ? 1 : total<70 ? 2 : total<82 ? 3 : 4;
+    const axis = [0,1,3].includes(top) ? 'E' : 'I';
+    return catalogBySex[sex]+tier+'-'+quadrant+(tier<4 ? '-'+axis : '');
+  }
+  function score(sex,answers) {
+    const raw = [0,0,0,0,0,0], tags=[], picked={};
+    for(let i=1;i<=19;i++){
+      const id=route(i,answers);
+      const item=getOptions(id,sex)[answers[id]];
+      if(!item) throw new Error('尚未作答 '+id);
+      picked[i]=item;
+      if(item.points) raw[item.dim]+=item.points;
+      if(item.tag) tags.push(item.tag);
+    }
+    const perc=raw.map((v,i)=>Math.round(v*100/maxima[i]));
+    const total=perc.reduce((v,p,i)=>v+p*weights[sex][i],0)/100;
+    const order=[0,1,2,3,4,5];
+    const desc=order.slice().sort((a,b)=>perc[b]-perc[a] || a-b);
+    const asc=order.slice().sort((a,b)=>perc[a]-perc[b] || a-b);
+    const t1=picked[18].value, t2=picked[19].value;
+    const pragmatic=['省心持家','稳盘务实'].includes(t1);
+    const quadrant='ABCD'[(pragmatic?0:2)+(t2==='冲高上限'?1:0)];
+    const key=profileKey(sex,total,quadrant,desc[0]);
+    const bands=raw.map((v,i)=>v <= [5,5,5,5,7,5][i] ? '低' : v <= [7,9,9,9,12,9][i] ? '中':'高');
+    return {sex,raw,perc,total,desc,asc,t1,t2,quadrant,key,bands,tags,picked,profile:COPY.profiles[key],tier:Number(key[1]),single:answers.Q8<2,hook:COPY.hooks[perc[desc[0]]-perc[asc[0]]>=20?0:1]};
+  }
+  function revise(answers,step,choice) {
+    const id=route(step,answers);
+    if(answers[id]===choice) return answers;
+    const next={...answers,[id]:choice};
+    // Remove answers from branches the user has left, preserving independent answers.
+    for(let i=1;i<=19;i++){
+      const live=route(i,next);
+      for(const suffix of ['a','b']){
+        const variant='Q'+i+suffix;
+        if(variant!==live) delete next[variant];
+      }
+    }
+    return next;
+  }
+  return {names,maxima,weights,getOptions,route,profileSex,profileKey,score,revise};
+})();
+
+</script><script>
+// Shared drawing tools for the magazine cover, result cards, and promotional pages.
+const ACArt = (() => {
+  const ink = '#3D3027', gold = '#A46D39', rose = '#AE5F65';
+  const stock = '#FAF6ED', white = '#FFFBF3';
+  const song = '"Songti SC","STSong","Noto Serif CJK SC",serif';
+  const sans = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const roman = 'Georgia,"Times New Roman",serif';
+  let texture;
+  function sheet() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 1600;
+    return canvas;
+  }
+  function grain() {
+    if (texture) return texture;
+    texture = sheet();
+    const ctx = texture.getContext('2d');
+    ctx.fillStyle = stock;
+    ctx.fillRect(0,0,1200,1600);
+    const pixels = ctx.getImageData(0,0,1200,1600);
+    let seed = 8191;
+    const random = () => {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i=0; i<pixels.data.length; i+=4) {
+      const gain = Math.round((random() + random() - 1) * 6);
+      for (let c=0; c<3; c++) pixels.data[i+c] += gain;
+    }
+    ctx.putImageData(pixels,0,0);
+    ctx.lineWidth = 0.7;
+    for (let i=0; i<2500; i++) {
+      const x=random()*1200, y=random()*1600, dx=(random()-.5)*9;
+      ctx.strokeStyle = i%3 ? '#FFFEF878' : '#7B532E11';
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.quadraticCurveTo(x+dx*.4,y+1,x+dx,y+random()*5-2.5);
+      ctx.stroke();
+    }
+    return texture;
+  }
+  function hairline(ctx,x1,y1,x2,y2,color='#B39677',width=1.5) {
+    ctx.save();
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    ctx.restore();
+  }
+  function paper(issue='01 / 19') {
+    const canvas=sheet(), ctx=canvas.getContext('2d');
+    ctx.drawImage(grain(),0,0);
+    ctx.save();
+    ctx.strokeStyle='#A78969';ctx.lineWidth=1.8;
+    ctx.strokeRect(43,43,1114,1514);
+    ctx.fillStyle=ink;ctx.textAlign='left';
+    ctx.font='28px '+roman;
+    ctx.letterSpacing='3.8px';
+    ctx.fillText('THE POSITIONING TEST · VOL.01',94,132);
+    ctx.textAlign='right';ctx.font='italic 31px '+roman;
+    ctx.letterSpacing='1.5px';ctx.fillText(issue,1106,132);
+    hairline(ctx,94,174,1106,174);
+    ctx.restore();
+    return canvas;
+  }
+  function italic(ctx, text='— Where is your ceiling? —', y=262) {
+    ctx.save();
+    ctx.font='italic 39px '+roman;
+    ctx.fillStyle='#806149';ctx.textAlign='center';
+    ctx.fillText(text,600,y);
+    ctx.restore();
+  }
+  function footer(ctx, text='Follow your first instinct', y=1460) {
+    ctx.save();
+    ctx.font='italic 33px '+roman;
+    ctx.fillStyle='#735C48';ctx.textAlign='center';
+    const gap=ctx.measureText(text).width*.5+38;
+    if (gap<435) {
+      hairline(ctx,145,y-11,600-gap,y-11,'#B29879',1.2);
+      hairline(ctx,600+gap,y-11,1055,y-11,'#B29879',1.2);
+    }
+    ctx.fillText(text,600,y);ctx.restore();
+  }
+  function pill(ctx, text, y=1310, width=650, height=116, color=ink) {
+    ctx.save();
+    ctx.beginPath();ctx.roundRect(600-width/2,y-height/2,width,height,height/2);
+    ctx.fillStyle=color;ctx.fill();ctx.fillStyle=white;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 '+Math.round(height*.37)+'px '+sans;
+    ctx.letterSpacing='2px';
+    ctx.fillText(text,600,y+1,width-70);
+    ctx.restore();
+  }
+  function anchor(ctx,name,x,y,scale=1,accent=rose) {
+    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    const outline='#543E2F', brass='#B37B3D', peach='#F4DFCD', pale='#E8C5B4', blue='#8E9DAD';
+    function path(d,fill=null,stroke=outline,width=3) {
+      const p=new Path2D(d);
+      if (fill) {ctx.fillStyle=fill;ctx.fill(p);}
+      if (stroke) {ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke(p);}
+    }
+    function ellipse(x,y,rx,ry,fill,stroke=outline,width=3,angle=0) {
+      ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
+      if (fill) {ctx.fillStyle=fill;ctx.fill();}
+      if (stroke) {ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    }
+    function local(x,y,angle,fn) {
+      ctx.save();ctx.translate(x,y);ctx.rotate(angle);fn();ctx.restore();
+    }
+    function dash(d,color=outline,width=2) {path(d,null,color,width);}
+    function hatching(x,y,n,tilt=1) {
+      ctx.save();ctx.translate(x,y);
+      for(let i=0;i<n;i++) {
+        const xx=i*4.3;
+        dash('M'+xx+' 0 l'+(5*tilt)+' '+(2+Math.sin(i/(n-1)*Math.PI)*7),'#79573F',1.1);
+      }
+      ctx.restore();
+    }
+    function cup(side) {
+      ctx.save();ctx.scale(side,1);
+      path('M48 -31 C98 -45 92 -1 73 14 C66 20 55 24 42 25 L46 13 C74 8 91 -28 49 -19 Z',white);
+      path('M-60 -32 Q-57 19 -30 32 Q-24 37 -23 41 Q-2 48 23 41 Q22 37 30 31 Q58 18 60 -32 Z',white);
+      path('M-54 -18 Q-51 19 -28 27 Q-2 38 28 27 Q52 17 54 -18 Q21 0 -54 -18',side>0?'#E9C0A8':'#D9E0E2',null);
+      dash('M-57 -18 Q-5 -3 57 -18 M-54 -10 Q-6 5 54 -10',side>0?accent:'#6A8294',2);
+      dash('M-30 32 Q0 40 30 32');
+      ellipse(0,-32,60,13,white);
+      ellipse(0,-30,51,7,'#70452D','#5B3F29',1.8);
+      dash('M-42 -30 Q-23 -36 5 -34 M24 -32 Q42 -30 38 -29','#F4E2CE',1.4);
+      dash('M-40 -2 Q-38 13 -25 19 M-35 0 Q-33 10 -25 14',white,2.7);
+      hatching(20,10,5,-1);ctx.restore();
+    }
+    if(name==='cups') {
+      ellipse(0,85,160,11,'#D6AF8247',null);
+      local(-69,74,-.09,()=>{
+        ellipse(-3,-2,91,16,white);
+        ellipse(-3,-3,68,9,'#F1DECA','#9D7451',1.6);
+        dash('M-91 -2 Q-76 20 0 19 Q54 19 77 9');
+      });
+      local(77,77,.08,()=>{
+        ellipse(0,0,88,15,white);
+        ellipse(0,0,62,9,'#F1DECA','#9D7451',1.6);
+        dash('M-87 0 Q-76 18 0 18 Q62 17 85 5');
+      });
+      local(-73,11,.24,()=>cup(-1));
+      local(73,11,-.24,()=>cup(1));
+      dash('M-56 -49 C-58 -72 -102 -79 -76 -109 C-55 -132 -14 -106 1 -78 C26 -125 75 -125 82 -99 C89 -73 50 -76 51 -48',accent,3.2);
+      dash('M-34 -53 C-28 -68 -51 -74 -48 -88 M29 -52 C30 -68 56 -76 49 -91',brass,2);
+      dash('M-123 105 L-62 105 M-47 105 L-27 105 M86 105 L139 105','#BC9C77',1.6);
+    } else if(name==='keys') {
+      local(-30,-83,-.04,()=>{
+        path('M1 9 C-43 -48 -128 -34 -96 6 C-78 28 -36 10 -3 6 C-66 -10 -82 -6 -86 1',peach,accent,3.8);
+        path('M4 10 C47 -50 119 -31 97 2 C82 24 36 12 4 6 C44 -4 65 -14 85 0',peach,accent,3.8);
+        path('M-2 5 Q-51 20 -111 58 L-86 58 L-89 72 Q-32 33 0 11',peach,accent,2.5);
+        path('M-4 5 Q8 24 15 75 L25 57 L43 69 Q19 20 0 6',peach,accent,2.5);
+        ellipse(0,3,11,9,accent,accent,1);
+      });
+      ellipse(-30,-54,32,28,null,brass,5,-.23);
+      local(9,9,-.46,()=>{
+        path('M-11 -7 L-11 108 L26 108 L26 95 L13 95 L13 84 L28 84 L28 70 L7 70 L7 -7 Z','#E7BF7D');
+        dash('M-5 2 L-5 101 M1 99 L19 99',white,2);
+        path('M0 -3 C-16 -18 -52 -40 -36 -60 C-22 -78 -6 -65 0 -55 C8 -68 28 -77 39 -58 C51 -35 14 -13 0 -3 Z','#EDCA92');
+        path('M0 -16 C-17 -32 -33 -40 -27 -51 C-20 -65 -5 -49 0 -42 C10 -52 25 -64 29 -49 C34 -39 12 -25 0 -16 Z',stock,outline,2.2);
+        path('M-15 -4 L14 -4 L14 6 L-15 6 Z M-13 14 L12 14 L12 21 L-13 21 Z','#D4A15B');
+      });
+      local(-82,29,.4,()=>{
+        path('M-28 -3 L-28 -33 C-29 -80 28 -78 28 -33 L28 -3 L16 -3 L16 -31 C16 -61 -16 -57 -16 -31 L-16 -3 Z','#DBAD72');
+        path('M-42 -8 Q-46 -16 -30 -16 L32 -16 Q45 -16 42 -5 L42 50 Q42 60 31 60 L-31 60 Q-42 60 -42 50 Z','#EBB8A7');
+        path('M-34 -15 L-34 48 Q-34 52 -29 52 L41 52',null,white,2.4);
+        path('M-5 22 C-20 11 -8 1 0 2 C19 1 17 18 5 22 L10 38 L-10 38 Z',outline);
+        dash('M-12 -44 Q-1 -58 13 -43',outline,1.3);
+        hatching(16,39,4);
+      });
+      dash('M-54 -70 C-56 -62 -56 -48 -52 -43 M-18 -30 Q2 -37 0 -51',brass,4.6);
+      dash('M87 101 L132 101 M61 112 L113 112 M110 111 L143 111','#BD986B',1.6);
+    } else if(name==='cherries') {
+      ellipse(0,103,136,10,'#BC855A24',null);
+      path('M-74 11 C-80 -31 -6 -85 44 -108 C50 -86 96 -21 74 3',null,'#668054',4);
+      path('M43 -108 C35 -111 39 -118 46 -122 Q55 -115 49 -108 C67 -68 109 -16 78 13',null,outline,2.5);
+      path('M40 -104 C-9 -141 -81 -120 -113 -72 Q-47 -57 40 -104 Z','#A2AB78');
+      dash('M39 -105 Q-58 -98 -113 -72 M-27 -99 Q-31 -107 -42 -111 M-50 -91 L-75 -99 M-18 -94 Q-30 -86 -49 -81 M-56 -86 L-79 -79','#596B45',2);
+      path('M53 -92 Q116 -130 139 -66 Q106 -58 53 -92 Z','#CFCE9D');
+      dash('M56 -92 Q109 -93 139 -66 M74 -94 Q94 -96 105 -101 M96 -86 L114 -80','#6B784A',2);
+      function cherry(x,y,angle,fill) {
+        local(x,y,angle,()=>{
+          path('M0 -38 C-35 -63 -70 -36 -61 12 C-54 45 -18 68 8 60 C49 58 68 13 58 -18 C48 -46 25 -55 0 -38 Z',fill);
+          path('M-60 1 C-46 45 -3 61 28 40 C45 29 59 5 60 -9 C67 36 39 61 6 61 C-30 67 -60 35 -60 1', '#73364345',null);
+          dash('M-18 -33 Q-4 -24 16 -33','#6C3831',3);
+          dash('M-41 14 Q-53 -8 -37 -23 M-33 -26 L-26 -29','#FCE3D7',5);
+          dash('M18 48 Q49 32 51 9','#784235',1.5);
+        });
+      }
+      cherry(-65,43,.38,accent);cherry(65,34,-.13,'#C97165');
+      dash('M-73 5 Q-72 -12 -62 -21 M75 -3 L81 -19','#61774E',4);
+    } else if(name==='letter') {
+      local(0,8,-.125,()=>{
+        path('M-136 -28 L-15 -119 Q-4 -130 10 -118 L138 -28 L138 107 L-136 107 Z','#EDD2B9');
+        path('M-130 -23 L-5 -110 L128 -24 L0 66 Z','#DEBA9D',null);
+        local(0,-18,.09,()=>{
+          path('M-102 -58 L102 -58 L102 66 L-102 66 Z','#FFFCF6');
+          dash('M-94 -49 L93 -49 L93 55 L-94 55 Z','#C9A885',1.6);
+          dash('M-68 -15 C-52 -50 -59 5 -42 -18 Q-36 -26 -38 -16 C-30 -18 -24 -31 -23 -18 Q-16 -12 -1 -22 Q13 -28 14 -17 C21 -19 25 -25 36 -20 Q45 -16 53 -19 M-70 -4 L43 -4 M-69 8 L64 8', '#886449',1.8);
+        });
+        path('M-136 -28 L-4 40 L138 -28 L138 107 L-136 107 Z',white);
+        path('M-136 107 L-15 21 Q-1 10 11 21 L138 107 Z','#F1DBBF');
+        dash('M-136 95 L-37 22 M138 96 L37 22','#BA926C',1.5);
+        path('M-20 8 Q-2 -1 16 7 Q32 15 26 29 Q34 45 14 56 Q-1 65 -19 56 Q-39 44 -31 32 Q-40 18 -20 8 Z',accent,'#8A4E43',2);
+        ellipse(-2,32,22,21,null,'#EFC7A6',1.8);
+        path('M-2 45 C-28 27 -9 16 -2 28 C6 15 22 28 -2 45 Z','#F4D1AE',null);
+      });
+    } else if(name==='balloons') {
+      dash('M-68 13 C-83 50 -10 71 4 89 C18 112 -55 117 -17 138 M63 -6 C100 28 42 90 5 89 C-24 87 -4 67 10 75 C23 81 13 102 58 122',outline,2.6);
+      function balloon(x,y,angle,fill) {
+        local(x,y,angle,()=>{
+          path('M-1 67 L-10 83 L11 83 L0 67 Z',fill);
+          path('M0 72 C-17 54 -91 20 -86 -29 C-79 -86 -18 -73 0 -43 C34 -88 87 -62 85 -21 C85 20 27 48 0 72 Z',fill);
+          dash('M-73 -12 C-77 -28 -68 -50 -50 -52 M-42 -53 L-35 -51',white,5);
+          dash('M50 20 Q74 -1 72 -23 M49 30 Q63 19 68 9','#74533E',1.6);
+          dash('M-4 66 L5 70 M-4 70 L4 73',outline,2);
+        });
+      }
+      balloon(-84,-48,-.27,'#EEC1BF');
+      balloon(78,-59,.19,'#CFDCE4');
+      dash('M-83 -10 C-73 5 -72 7 -68 13 M63 13 L64 20',outline,2);
+      dash('M-2 92 Q-54 74 -52 96 Q-49 112 4 90 Q42 56 48 78 Q52 94 4 90 M4 90 L23 119 M4 90 L-3 121',accent,2.7);
+    } else if(name==='pencil') {
+      local(-18,0,-.12,()=>{
+        path('M-114 -115 L107 -115 L107 110 L-114 110 Z',white);
+        dash('M-102 -104 L95 -104 L95 96 L-102 96 Z','#BD9B76',1.4);
+        for(let i=0;i<3;i++){
+          const y=-57+i*53;
+          ellipse(-66,y,12,12,null,'#8B6A51',2);
+          dash('M-39 '+y+' h106 M-39 '+(y+11)+' h72','#AC896B',1.6);
+          if (i===1)dash('M-82 -8 L-68 6 L-45 -20',accent,4.6);
+        }
+      });
+      local(85,-4,.62,()=>{
+        path('M-12 -114 L12 -114 L12 79 L0 120 L-12 79 Z','#E5B76B');
+        path('M-12 79 L-5 72 L3 78 L12 70 L0 120 Z','#FAE4BF');
+        path('M-3 106 L0 120 L4 105 Z',outline);
+        path('M-12 -114 Q-12 -126 -1 -126 Q12 -126 12 -114 L12 -99 L-12 -99 Z','#D6938D');
+        path('M-12 -99 L12 -99 L12 -84 L-12 -84 Z','#D9D0C5');
+        dash('M-5 -82 L-5 70 M5 -82 L5 73 M-10 -93 L10 -93','#966B40',1.6);
+      });
+    }
+    ctx.restore();
+  }
+  return {paper,anchor,pill,italic,footer,hairline,ink,gold,rose,song,sans,roman,stock};
+})();
+globalThis.ACArt=ACArt;
+
+</script><script>
+const Poster = (() => {
+  const palettes = [
+    ['#F8F5F0', '#3D322C', '#C88A55', '#965A2E'],
+    ['#F2F5F8', '#263445', '#5E81AC', '#496C94'],
+    ['#F9F2EE', '#3B282A', '#B97A7A', '#A85D62'],
+    ['#FCFBF9', '#1F1F1F', '#C5A059', '#997334']
+  ];
+  const serif = '"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
+  const sans = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+  const english = 'Georgia,"Times New Roman",serif';
+  const sampleTags = {
+    'M4-D':['22–28 岁','大美','家境宽裕'],
+    'F4-D':['26–33 岁','大帅','审美出众'],
+    'F4-C':['28–34 岁','名校高薪','殷实家庭']
+  };
+  const motifs=['cups','letter','cherries','balloons'];
+  function wrap(ctx,text,width){
+    const lines=[];
+    let line='';
+    const tokens=text.match(/[A-Za-z0-9]+(?:[–.\-][A-Za-z0-9]+)*(?:万\+?|岁|分|%|\+)?|./gu)||[];
+    for(const token of tokens){
+      if(line && ctx.measureText(line+token).width>width && !'、，。！？”）'.includes(token)){
+        lines.push(line);
+        line=token;
+      }else line+=token;
+    }
+    if(line)lines.push(line);
+    return lines;
+  }
+  function render(key,hook=''){
+    const {title,text}=COPY.profiles[key];
+    const tier=Number(key[1]);
+    const [bg,ink,accent,dark]=palettes[tier-1];
+    const cv=document.createElement('canvas');
+    cv.width=1200;cv.height=1600;
+    const c=cv.getContext('2d');
+    function label(value,x,y,font,color=ink,align='left'){
+      c.font=font;c.fillStyle=color;c.textAlign=align;c.fillText(value,x,y);
+    }
+    function rule(y,color){
+      c.fillStyle=color;c.fillRect(96,y,1008,1.8);
+    }
+    function capsule(value,x,y){
+      const font='500 40px '+sans;
+      c.font=font;
+      const w=c.measureText(value).width+62;
+      c.beginPath();c.roundRect(x,y-52,w,79,45);c.fillStyle=accent+'20';c.fill();
+      label(value,x+31,y,font,dark);
+      return x+w+18;
+    }
+    c.fillStyle=bg;c.fillRect(0,0,1200,1600);
+    c.strokeStyle=accent;c.lineWidth=2.3;c.strokeRect(43,43,1114,1514);
+    c.letterSpacing='3px';
+    label('THE POSITIONING TEST · VOL.01',96,132,'32px '+english,ink);
+    label('0'+tier+' / 04',1104,132,'34px '+english,ink,'right');
+    c.letterSpacing='0px';rule(174,accent+'B0');
+    label('我的择偶定位上限卡',96,306,'500 46px '+sans);
+    label('— Your match profile —',96,373,'italic 44px '+english,dark);
+    ACArt.anchor(c,motifs[tier-1],956,313,.61,dark);
+    const titleFont='700 180px '+serif;
+    c.font=titleFont;
+    const left=title.slice(0,2), highlight=title.slice(2,-1);
+    let x=87;
+    label(left,x,603,titleFont);
+    x+=c.measureText(left).width;
+    label(highlight,x,603,titleFont,dark);
+    x+=c.measureText(highlight).width;
+    label('型',x,603,titleFont);
+    let tagEnd=capsule('第 '+tier+' 档',96,718);
+    if(!hook && sampleTags[key]){
+      for(const tag of sampleTags[key])tagEnd=capsule(tag,tagEnd,718);
+    }
+    let size=54, lines;
+    do{
+      c.font='400 '+size+'px '+sans;
+      lines=wrap(c,text,975);
+      if(lines.length<=5)break;
+      size-=2;
+    }while(size>=42);
+    const leading=lines.length===5?75:82;
+    lines.forEach((line,i)=>label(line,96,844+i*leading,'400 '+size+'px '+sans));
+    rule(1200,accent+'B5');
+    const note=hook || '你的 6 维牌面里，有一个维度正在悄悄影响兑现率。';
+    c.font='400 42px '+sans;
+    wrap(c,note,984).forEach((line,i)=>label(line,96,1296+i*62,'400 42px '+sans));
+    label('Follow your first instinct',96,1489,'italic 34px '+english,dark);
+    label('本测试仅供娱乐参考',1104,1489,'31px '+sans,ink,'right');
+    return cv;
+  }
+  return {render,draw:(key,hook)=>render(key,hook).toDataURL('image/png')};
+})();
+
+</script><script>
+const REPORT_SOURCE = "\n\n### 开篇导语\n> 欢迎解锁你的深度择偶定位报告。\n> 很多人谈恋爱、相亲时容易焦虑，很大程度上是因为把“找对象”当成了一场全凭运气的盲盒游戏。在社会学和行为经济学视角里，亲密关系的建立其实是一场有规律可循的资源交换与概率筛选。接下来的报告，会用你的 19 道题真实数据，帮你把模糊的感觉整理成一张清晰的地图——看懂你的牌面为什么能撬动这个上限、你离理想画像还差哪两步，以及未来 30 天最省力的破局动作。\n\n---\n\n### 模块 1：你的三档真实定位 & 为什么是这个上限\n\n#### 1.1 你的三个现实区间（用「社会参照群」看清坐标）\n社会学里的**参照群体理论**指出，人们评估自己在婚恋市场的位置时，很容易被社交媒体上的极端样本带偏，产生不必要的焦虑或错觉。真正决定你现实匹配区间的，是你身处的生活圈层与个人筹码的综合水位。据此，你的择偶坐标可以分为三层：\n\n* **你的天花板（踮脚够得着的上限）：`{画像称号}`**\n  > `{一句话上限画像}`\n  这是你现有牌面在合理置换下，实打实能摸到的最高水位；把你最亮眼的长板发挥到位、选对接触场景、避开明显消耗，现实里你真有机会双向吸引到这个高配区间。\n* **你的现实最优解（长期幸福感最划算的选择）**\n  在综合配置上比上限略收半档，但与你核心诉求（**`{T1}`**）高度咬合、沟通几乎没有内耗的同频伴侣。社会心理学对长期伴侣的追踪研究普遍发现，当基本物质和审美越过及格线后，**生活节奏同步、冲突修复快**带来的幸福增量，远远大于多出来的那一点点面子光环。\n* **你的兜底盘（稳稳能拿到的下限）**\n  参考你日常工作圈里同龄同事、同行或同城熟人的平均配置。哪怕你完全不刻意拓宽圈子、不做任何额外提升，单凭你现在的基础盘，也完全能够稳稳匹配到这一层级的踏实对象。看清下限的意义在于让你心里有底：你随时都有退路，不必因为年龄或催促而恐慌将就。\n\n#### 1.2 深度拆解：为什么你的牌面会对应到这个上限？\n社会学家霍曼斯提出的**社会交换理论（Social Exchange Theory）**揭示了一个很真实的现象：人们在进入长期关系时，本质上是在用自己相对富余的优势，去换取对方身上自己最看重、且对方相对富余的优势。现实婚恋里大多是**长板对长板的交叉置换**，很少出现“颜值7分死磕7分、家境A8死磕A8”的机械平换。\n\n**① 你的第一王牌（撬动上限的主杠杆）：`{最高维名称}`（得分 `{最高维百分}` 分）**\n* **若最高维 = D1 颜值外形**：你在颜值维度自评落在了 **`{Q1颜值档位}`**。在社会心理学中，这直接触发了人际吸引里的**“光环效应（Halo Effect）”**——良好的第一眼视觉印象，会让人下意识对你产生更高的好感预设和沟通耐心。在现实婚恋的交叉置换里，外形是最直观、门槛最低的入场券，也是帮你撬动对方家境底气、高额情绪投入或主动推进意愿的最强杠杆。\n* **若最高维 = D2 家境底盘**：你的原生家庭支持与氛围（**`{Q2对应档位}`**）在同龄人里非常能打。社会学把这称为**“先赋性社会资本”**——这笔底盘既包含买房和抗风险的真金白银，也让你在成长过程中少受匮乏感的折磨，骨子里带着一份松弛和体面。这份底气让你在择偶时拥有很强的拒绝权，极易吸引到同样看重长期安稳、高学历或高潜力的优质对象。\n* **若最高维 = D3 学历与职业发展**：你的 **`{Q5学历}`** 加上目前的职业平台与成长性，在信息经济学里被称为极强的**“可信信号（Credible Signal）”**。因为高学历和硬核职业路径很难靠嘴吹出来，它直接向潜在伴侣证明了你的智商底色、自律程度和长期抗风险能力。越是奔着踏实过日子、看重家庭长期上限的成熟对象，越愿意为这张王牌给出高溢价。\n* **若最高维 = D4 经济基础与城市**：你扎根在 **`{Q6城市类型}`**，同时具备 **`{Q7房车状态}`** 与独立现金流基础。这意味着你已经独自跨过了成年人最艰难的“站稳脚跟”阶段。对潜在对象来说，选择你意味着极低的异地迁徙成本和生活起步磨合成本——在快节奏的一二线城市里，“省心、落地、不折腾”本身就是极具竞争力的稀缺筹码。\n* **若最高维 = D5 性格与相处方式**：你在情绪稳定性、共情力与相处耐力上拿到了高分。社会学里把维系亲密关系、化解日常摩擦的能力称为**“情绪价值与关系资本”**。很多人在年轻时容易低估这一项，但只要谈过两段以上恋爱就会明白：皮囊和钱财都是明码标价的存量，而一个情绪稳、不拧巴、遇事能商量的人，才是能把日子过成正循环的稀缺资产。越往高阶圈层走，这张牌越值钱。\n* **若最高维 = D6 婚恋经历与期待**：你在关系认知和节奏把控上非常清醒。行为决策研究里有一个常见陷阱叫“沉没成本泥潭”，很多人条件不错却迟迟没拿到好结果，全是因为在不对的人身上耗光了黄金窗口期。而你懂得识别诚意、清楚自己的底线，光是**“少走弯路、不在消耗型关系里停滞”**这一点，就已经把你的上限兑现概率拉高了一大截。\n\n**② 你的第二支撑（稳住下限的压舱石）：`{次高维名称}`（得分 `{次高维百分}` 分）**\n单靠一项长板很容易吸引来短期关注，却未必接得住长期关系。你的 **`{次高维名称}`** 刚好和第一王牌形成了合力，让你在面对 `{画像称号}` 这类高配对象时，既拿得出吸引人的亮点，也经得起进入深入了解后的现实考验，不会出现“第一面很惊艳、聊三回就露怯”的尴尬。\n\n**③ 你的方向舵（决定上限长什么样）：`{T1}` + `{T2}`**\n社会心理学中的**期望价值理论**表明，同样的筹码放在不同赛道上，能换回的结果完全不同。你在最后两道二选一里明确锚定了 **`{T1}`** 与 **`{T2}`**，说明你的筹码正在集中投向你最在意的方向——你现在看到的 `{画像称号}`，正是你现有牌面沿着这条赛道能跑出来的最高天花板。\n\n---\n\n### 模块 2：理想上限差距拆解 & 完整“三选二”博弈策略\n\n#### 2.1 对标 `{画像称号}`：你稳拿在哪里？离上限还差哪两步距离？\n*(请记住：这里的差距只是你离上限的一段路程，看清它就能少花冤枉力气。)*\n\n* **你已经稳稳达标的部分**：你的 **`{最高维名称}`（{最高维百分}分）** 与 **`{次高维名称}`（{次高维百分}分）** 已经完全够到了 `{画像称号}` 的心理门槛。这意味着，当你遇到这个段位的对象时，你不需要仰视、更不必靠卑微讨好去换取关注——你们在核心价值上是平视的。\n* **你离稳稳拿下这个上限，还差这两小步距离**：\n  1. **第一段距离：`{最低维名称}`（当前 `{最低维百分}` 分）**\n     这是目前最容易让你“明明挺优秀，却在关键一步差口气”的变量。好消息是，你并不需要把它练成满分——在婚恋筛选里，短板只要从“明显扣分项”拉到“不拉后腿的及格线”，你的整体上限兑现率就会立刻跃升（具体低成本补法见模块3和模块4）。\n  2. **第二段距离：`{次低维名称}`（当前 `{次低维百分}` 分）**\n     在刚认识的破冰期，这一项通常不会暴露；但一旦关系进入第 2–3 个月的磨合期或谈及未来规划时，它容易成为双方节奏卡顿的导火索。提前做到心中有数，就能把被动卡顿变成主动沟通。\n\n#### 2.2 为什么必须“三选二”？你的专属博弈方案\n经济学里有一个著名常识叫**“不可能三角”**，放在现实婚恋市场里同样成立：**“出众的皮囊颜值”、“厚实的家境与赚钱能力”、“极高的情绪价值与专一利他性”**，这三项极少同时集中在一个普通人身上。原因很简单：如果一个人同时占满三项，{对方}在市场里就处于绝对卖方地位，竞争激烈程度会呈指数级飙升。\n\n同时，社会心理学里的**“适应水平与动态博弈”**提醒我们：很多人觉得自己要求变高了，往往是因为过去经历过某种高浓度体验（比如遇到过很帅但只想短择的人，或者刷多了完美人设），心里隐形的基准线被拉高了。想打破“越等越难选”的僵局，最划算的办法是主动做清晰的**“三选二”取舍**，没必要全盘降低标准。\n\n* **【女生线 · 象限A：稳盘务实 + 务实落地】**\n  * **底层逻辑**：你把“安全感”和“确定性”放在了最高优先级，这是非常成熟理性的长期婚姻视角。在资源有限的现实里，把筹码压在能托底、愿负责的伴侣身上，婚后的抗风险能力最强。\n  * **必须死守的两张底牌**：① 已经落袋的现实工作/家境稳定度与清晰收支观；② 明确以结婚为导向、愿意带你融入生活圈且言行一致的踏实诚意。\n  * **主动放宽的妥协区**：适当放宽对“第一眼惊艳颜值”和“偶像剧式嘴甜浪漫”的执念。很多靠谱踏实的理科/体制/实干型男生天生不擅长提供花哨的情绪惊喜，但他们习惯用行动兜底。把你的筛选镜头从“他会不会哄我开心”，调成“遇到麻烦时他扛不扛事”，你会发现好人其实比想象中多得多。\n* **【女生线 · 象限B：稳盘务实 + 冲高上限】**\n  * **底层逻辑**：你希望通过伴侣实现生活阶层或人生视野的向上跃迁，同时不想委屈自己将就。这属于高收益、同时筛选难度也更高的“高阶打法”，最考验定力和识人眼光。\n  * **必须死守的两张底牌**：① 对方真实的资产厚度/核心职业天花板与见识格局；② 对方对你的基本尊重与长期关系诚意（绝不拿青春赌模糊承诺）。\n  * **主动放宽的妥协区**：主动接受高配事业型男生普遍时间碎片化、理性偏强、很难做到秒回消息或全天候黏人陪聊。这类男生最看重伴侣的情绪松弛感和独立见识——少用“你为什么不回我”去测试爱意，多展示你稳定内核与向上能量，你反而更容易拿稳长期位。\n* **【女生线 · 象限C：心动共鸣 + 务实落地】**\n  * **底层逻辑**：你非常看重日常相处里的“情绪滋养”和真实陪伴，明白婚姻是一天三顿饭的细水长流。社会学长期追踪显示，情绪价值高、冲突修复能力强的普通家庭，长期幸福指数往往高于冷漠的高资产家庭。\n  * **必须死守的两张底牌**：① 相处极度舒服、能接住你情绪且愿意换位思考的性格底色；② 人品端正、无沉重家庭拖累、对未来有清晰上进心的踏实态度。\n  * **主动放宽的妥协区**：不必死磕对方当下必须一线有房或家境厚实。只要对方具备稳定赚钱能力、花钱有规划、愿意和你一起攒家底，把时间拉长到 3–5 年，两个同频队友一起打拼出来的日子，既稳当又有归属感。\n* **【女生线 · 象限D：心动共鸣 + 冲高上限】**\n  * **底层逻辑**：你拒绝无趣的搭伙过日子，追求既有颜值审美吸引、又有灵魂和情绪共振的高质量亲密体验。这条赛道的恋爱体验极佳，但也是最需要防“短择陷阱”的赛道。\n  * **必须死守的两张底牌**：① 真正戳中你审美的外形气质与生活品味；② 聊天同频、让你感到被欣赏和充满活力的互动感。\n  * **主动放宽的妥协区**：清醒接受外形和魅力都很出众的男生，在市场上天然选择权更多、进入婚姻承诺的节奏往往更慢。前期务必守住自己的情绪节奏和时间边界——享受当下的心动没问题，但一定要用“是否公开、是否推进、是否愿意为你花真实成本”来验真心，别用自己的长期真心去换对方的短期消遣。\n* **【男生线 · 象限A：省心持家 + 务实落地】**\n  * **底层逻辑**：你已经跳出了纯粹的荷尔蒙冲动，非常清楚一段能走过十年的婚姻，核心在于“后院安稳、情绪不内耗”。在快节奏的现代职场压力下，一个通情达理的队友能帮你省去一半人生消耗。\n  * **必须死守的两张底牌**：① 情绪稳定、好沟通、不冷战翻旧账的温和性格；② 三观踏实、消费观与你同频、真心想一起经营小家的诚意。\n  * **主动放宽的妥协区**：主动放下对“走到哪都回头率拉满的高冷女神脸”或“女方家庭大额物质帮衬”的双重执念。耐看顺眼、爱笑真诚、把小日子过得热气腾腾的女生，长期相处下来的性价比和幸福感远超纯靠颜值的关系。\n* **【男生线 · 象限B：省心持家 + 冲高上限】**\n  * **底层逻辑**：你追求的是“强强联合”或“高素质同频”的高阶伴侣关系——既希望她个人素质、眼界或家境拿得出手，又希望两人能理性、体面地共建高质量生活。\n  * **必须死守的两张底牌**：① 认知同频、见识开阔、能与你在生活和事业上有效对话的综合素质；② 边界感清晰、不拧巴内耗的成熟处事方式。\n  * **主动放宽的妥协区**：主动放弃“既要她优秀独立、又要她事事顺从依赖你”的矛盾期待。高素质、高认知的女生通常有自己的主见和生活节奏，给足尊重、平等协商、做她欣赏的并肩战友，比单纯强调传统角色分工更能锁死这类稀缺伴侣。\n* **【男生线 · 象限C：颜值优先 + 务实落地】**\n  * **底层逻辑**：你非常坦诚地面对自己的审美需求，知道“看得顺眼、心里喜欢”是维系长期亲密感的重要基础，同时也希望能尽快找到对的人踏实定下来。\n  * **必须死守的两张底牌**：① 真正符合你审美、让你发自内心觉得好看心动的颜值外形；② 心地善良、本质单纯、愿意认真奔着结婚推进的真诚底色。\n  * **主动放宽的妥协区**：对女方的名校光环、高薪职场野心或雄厚娘家背景适当放宽，同时做好心理准备——高颜值女生从小被偏爱居多，偶尔会有点小娇气和小脾气。多给一点情绪包容和生活里的实在照顾，用你的稳重去接住她的小情绪，反而是最容易修成正果的组合。\n* **【男生线 · 象限D：颜值优先 + 冲高上限】**\n  * **底层逻辑**：现阶段你更在意高质量的恋爱体验、审美愉悦感以及伴侣带来的新鲜活力，不愿为了应付催婚而草率收心。\n  * **必须死守的两张底牌**：① 极高吸引力的外形气质与氛围感；② 互动有火花、能带给你极强情绪愉悦和社交面子的恋爱体验。\n  * **主动放宽的妥协区**：坦然接受高颜值、高人气女生在恋爱里天然需要更高的情绪成本、时间陪伴或生活品质投入。在追求和相处中，千万别试图用“讲道理”或“抠预算”去压服对方；稳稳提升你自己的事业现金流和松弛大方的格局，才是让你在这条赛道游刃有余的硬底气。\n\n---\n\n### 模块 3：六大维度深度拆解与“怎么补/怎么绕”（6维 × 3档）\n\n#### 维度一：颜值外形（得分 `{D1百分}` 分 · 你的定位：`{Q1颜值档位}`）\n* **高档（8–10分）**\n  * **现实盘面解读**：外形是你牌面上最具穿透力的显性资产。社会心理学中的**吸引力溢价效应**表明，在信息极度不对称的初识阶段，高颜值会直接为你省去大量“自证优秀”的沟通成本，让你在同等条件下拥有明显更高的筛选主动权。\n  * **市场真实体感**：你不太缺主动靠近的人，真正耗费你精力的，反而是如何在众多被你外表吸引的人里，分清谁是“冲着皮囊来玩玩”，谁是“看懂了你这个人想认真过日子”。\n  * **怎么用得更稳**：千万别把颜值当成唯一的筹码。在前期相处里，刻意放慢亲密升级的节奏，把你的独立思考、情绪稳定和清晰边界亮出来——当对方发现你长得好看，同时还拎得清、不好糊弄时，轻浮的短择者会自动退场，真正高配的长期对象反而会更加珍视你。\n* **中档（6–7分）**\n  * **现实盘面解读**：你处在婚恋市场里最受长期关系欢迎的“舒服耐看区”。社会心理学的**匹配假说（Matching Hypothesis）**发现，现实中最终走入长久稳定关系的伴侣，绝大多数都落在这个亲和力极强、没有过高距离感的颜值区间里。\n  * **市场真实体感**：你可能不会在三秒钟内制造轰动效应，但一旦进入面对面聊天、一起吃顿饭的真实场景，你的亲切感、干净气质和活人魅力会迅速加分，属于典型的“越接触越顺眼、越处越加分”的类型。\n  * **怎么补最划算**：完全不需要去纠结五官硬件，你的提分空间全在**“整体氛围感”**里。把精力集中在三件零风险、回报极高的小事上：找一位审美在线的理发师固定适合你脸型的发型；淘汰显邋遢的旧衣服，备齐 3 套剪裁合身、颜色干净的约会穿搭；把皮肤清洁、眉形和挺拔舒展的仪态做到位——视觉体感立刻能往上抬半档。\n* **低档（4–5分）**\n  * **现实盘面解读**：目前外形不算你最先打出去的王牌，但你在婚恋里依然有很强的优势。从筛选机制看，这反而帮你自带了一道天然过滤器，挡掉了大批只看表面皮囊、极易见异思迁的浮躁样本。\n  * **市场真实体感**：在纯看照片左滑右滑的线上软件里，你可能容易吃点亏，转化率不如真实实力；但只要进了熟人介绍、兴趣社群或线下并肩做事的场景，你的靠谱、幽默或专业魅力就能迅速翻盘。\n  * **怎么绕 / 怎么补**：核心策略是**“把战场从纯看脸搬到看综合魅力，同时把整洁度拉到90分”**。不用追求惊艳，只要做到头发清爽不油腻、衣着干净无褶皱、指甲牙齿整洁、说话眼神舒展大方，就已经赢过一大半不修边幅的人；再搭配你排名前二的长板去建立记忆点，吸引力会非常扎实。\n\n#### 维度二：家境底盘（得分 `{D2百分}` 分）\n* **高档（10–12分）**\n  * **现实盘面解读**：你的原生家庭既具备稳固的资产托底能力，又保留了相对健康的家庭氛围。这在社会学里是非常硬核的**家庭支持系统**——它给你带来的最大红利，是让你在面对人生关键选择时底气很足，不用因为怕吃苦、怕落单而被迫向下将就。\n  * **市场真实体感**：在奔着结婚去的严肃婚恋市场里，你属于自带安全感的“稀缺稳盘”。对方和你接触时，往往会隐约感受到你身上那种不局促、不贪小便宜的松弛教养，这在无形中非常加分。\n  * **怎么用得更稳**：*(若触发 `现金流偏紧` 标签则插入：不过要特别留意“家庭资产厚”和“个人手头宽裕”的区别——如果家里大钱托底但平时管得严、零花偏紧，恋爱体感很容易打折，建议优先把自己的日常可支配现金流理宽裕。)* 平时多展现你良好的家教与眼界，前期不必过早亮出全部家底，先用个人魅力和三观筛出真心人，最后再谈资源强强联合。\n* **中档（6–9分）**\n  * **现实盘面解读**：你属于大众客群里最踏实、最没有硬伤的“安心安全盘”。家里基本能够自给自足甚至在关键节点帮衬一把，不会成为婚后沉重的财务黑洞。\n  * **市场真实体感**：很多人容易拿自己的家境去和网络上的极少数顶豪比，白白产生自卑。其实在真实的婚恋调研里，绝大多数理性对象对家境的核心诉求只有一句话：“**不拖后腿、父母明事理、遇事好商量**”。你完全稳稳过了这条线。\n  * **怎么绕 / 怎么补**：既然拼原生绝对资产不是最优解，就把发力点转向展示你的**“原生家庭和睦度 + 个人现金流成长性”**。聊天时自然流露出你家父母开明、边界感清晰、家里相处松弛的细节——要知道，很多经历过糟糕家庭关系的高配对象，对“省心有爱的小康之家”有着极高的好感溢价。\n* **低档（3–5分）**\n  * **现实盘面解读**：原生家庭现阶段能给你的物质助力有限，甚至未来还需要你多担待一些。这确实意味着你比自带顺风局的人要多靠自己打拼，但同时也锤炼出了极强的独立生存能力和扛事底色。\n  * **市场真实体感**：在极度看重“门当户对、两家资产并表”的传统联姻局里，这一项容易被放大审视；但在看重个人能力、情绪陪伴和双向打拼的年轻人自由恋爱圈里，只要边界清晰，大家并不会因为你的出身否定你。\n  * **怎么绕 / 怎么补**：家境是不可改变的既定事实，千万别因此陷入自卑或过度讨好。最有效的破局法是建立**“清晰的原生家庭财务与情绪边界”**——让潜在伴侣看到，你既孝顺有担当，又绝对拎得清、不会无底线透支小家去补贴大家。同时，把择偶赛道精准避开纯拼家底的局，往欣赏个人价值与相处舒适度的圈层靠拢。\n\n#### 维度三：学历与职业发展（得分 `{D3百分}` 分）\n* **高档（10–12分）**\n  * **现实盘面解读**：过硬的第一学历加上优质平台或清晰上升通道，为你构建了极高的**人力资本（Human Capital）**。在高度不确定的时代里，持续赚钱与自我迭代的能力，比一笔静态存款更让人安心。\n  * **市场真实体感**：无论是在相亲简历的初筛阶段，还是在朋友引荐的口碑介绍里，你的教育背景和职业名片都能迅速帮你赢下第一轮尊重，自带“靠谱、聪明、有后劲”的正向标签。\n  * **怎么用得更稳**：警惕职场习惯带来的轻微副作用——很多高学历、高职位的人容易在约会里下意识开启“逻辑辩论模式”或“职场评估模式”，让对方觉得压力大、像在面试。试着在亲密关系里多留一点柔软和幽默感，把“我很优秀”藏在从容解决生活小事的细节里，魅力值会直接拉满。\n* **中档（6–9分）**\n  * **现实盘面解读**：你的学历和职业落在了绝大多数都市年轻人的稳健中枢区间——足够体面养活自己、跟得上主流对话语境，不会构成明显的沟通壁垒或认知断层。\n  * **市场真实体感**：这一项属于“不扣分、但也暂时拉不开绝对差距”的平稳状态。如果只靠白纸黑字的相亲简介去硬拼，很容易泯然众人；但只要加上你的外形、性格或生活品味，综合印象分立刻就会出彩。\n  * **怎么补最划算**：第一学历已经写进历史，完全没必要为过去内耗。接下来 1 年性价比最高的提分动作，是在主业之外打磨一项**“可迁移的硬技能或稳定增收副业”**——在婚恋市场里，大家看重学历本质上是看重未来的赚钱潜力；当你手里握着不断变宽的收入管道和清晰的职业规划时，没人会再去死抠你当年考了哪所学校。\n* **低档（3–5分）**\n  * **现实盘面解读**：现阶段的学历抬头或工作稳定性还不算亮眼，可能正处在换赛道、爬坡期，或者早年把更多精力放在了社会实践上。\n  * **市场真实体感**：如果你硬着头皮去参加那种“先填身高学历年薪表格、再按条件配对”的传统相亲市场，很容易在还没开口展示自己之前就被简历筛掉，白白打击自信心。\n  * **怎么绕 / 怎么补**：立刻换战场！少去纯拼学历简历的相亲池，多通过**线下兴趣活动、熟人口碑引荐、工作业务往来**去认识人——在这些自然场景里，你的活人感、执行力、务实靠谱和生活情趣会排在简历前面被看到。同时，给自己定一个 6 个月的小目标（考下实用技能证、理顺副业路径或稳住固定存款），手里有上升曲线，人说话就会自带底气。\n\n#### 维度四：经济基础与城市（得分 `{D4百分}` 分）\n* **高档（10–12分）**\n  * **现实盘面解读**：你手握高能级城市的入场券，加上已经落袋的房车或宽裕的个人现金流。社会学里的**空间机会结构理论**指出，大城市既带来更高的收入天花板，也提供了庞大的优质单身样本池和更包容的婚恋观念。\n  * **市场真实体感**：你已经拥有了很高的生活自主权，完全不需要通过依附一段关系来解决生存或落脚问题。这种“我自己过得就已经很好”的底气，反而最容易吸引到同样独立优质、想和你锦上添花的伴侣。\n  * **怎么用得更稳**：接下来对你最关键的，是看清对方的**消费观和城市规划跟你同不同频**。前期接触时，重点观察对方对花钱的态度（有没有过度透支或过度抠搜）以及未来 3–5 年是否真的打算定居在同一座城，避免感情很深了才卡死在异地和金钱观摩擦上。\n* **中档（6–9分）**\n  * **现实盘面解读**：你正处于稳步扎根、对个人财务有一定掌控感的状态——或许还没完全实现财富自由，但心里有数、手里有小额兜底，与绝大多数脚踏实地的同龄人节奏高度一致。\n  * **市场真实体感**：这是非常讨喜的务实区间，既不会让对方觉得遥不可及有压力，也不会因为过度拮据让日常约会显得局促，非常适合筛选同样认真生活、愿意携手向上的伴侣。\n  * **怎么补最划算**：做两件立刻见效的小事：第一，先在心里明确自己**未来 3–5 年到底扎根哪座城市**，因为城市锚定下来，你的择偶样本池才会精准聚焦；第二，坚持每个月发薪日自动划出一笔固定比例的“底气存款”，当账户数字稳步往上走时，你在感情里的定力和判断力会肉眼可见地变强。\n* **低档（3–5分）**\n  * **现实盘面解读**：目前你在所在城市的样本天花板，或个人手头的应急现金流还偏薄。行为经济学研究发现，当人的财务安全垫较薄时，大脑容易进入**“稀缺心态（Scarcity Mindset）”**，不仅在生活里容易紧绷，在感情里也更容易患得患失或过早委屈自己。\n  * **市场真实体感**：约会开销的心理负担、或者本地优质适龄单身池偏小，可能是让你最近觉得“找个合心意的人好难”的隐形推手。\n  * **怎么绕 / 怎么补**：先别急着靠谈恋爱来缓解生活焦虑，也绝不要为了装面子而透支消费。用接下来的 3–6 个月，先攒出一笔能覆盖你 3 个月基本生活费的“安心储备金”，先把紧绷感卸下来；如果身处三四线城市、身边实在挑不出同频人选，不妨有意识把社交和职业触角向周边核心城市延伸，换个池子，看到的风景会完全不同。\n\n#### 维度五：性格与相处方式（得分 `{D5百分}` 分）\n* **高档（13–16分）**\n  * **现实盘面解读**：情绪稳定、懂得换位思考、冲突发生时能就事论事、很少互相攻击——你在亲密关系里具备极高的**心理安全感供给能力**。著名婚姻研究专家约翰·戈特曼通过对数千对伴侣的长期观察得出核心结论：再恩爱的伴侣都会有拌嘴的时候，真正决定一段关系能不能走到最后的，在于**吵架时能不能及时修复、避免陷入冷战和指责**。你在这项上拿了高分。\n  * **市场真实体感**：你是那种“谈过之后让人念念不忘”的高粘性伴侣。哪怕最初条件不是人群里最耀眼的，但只要和你相处过两三个月，对方会强烈感受到和你待在一起有多放松、多治愈，黏性和信任感会涨得非常快。\n  * **怎么用得更稳**：高情绪价值和金钱一样，是会真实消耗能量的珍贵资源。你唯一要注意的是**“把好脾气留给懂得回馈的人”**——不要因为自己懂事、好说话，就无限度替对方兜底情绪；一旦发现对方长期把你的温和当成理所当然，要敢于温和但坚定地亮明底线。\n* **中档（8–12分）**\n  * **现实盘面解读**：你整体上善良、真诚、好相处，没有极端的性格硬伤。你偶尔在关系里卡壳，大多是因为委屈或有压力时，容易下意识**闷头消化、等对方来猜**，或者**嘴硬心软**。\n  * **市场真实体感**：平时风平浪静时跟你相处非常舒服，但一遇到小分歧、节日期待落空或沟通误会，彼此很容易陷入“我以为你懂、你以为我没事”的无效冷场，白白消耗掉原本很好的感情基础。\n  * **怎么补最划算**：练一个极轻巧但威力巨大的沟通公式——**“非暴力直接表达法”**：把“算了没事”和“你从来都不在乎我”，换成 **“刚才发生那件事时，我心里有点委屈/不安，如果你能____（说一个具体小动作），我会开心很多”**。直接给对方递上“哄你说明书”，隔夜别扭当场就能化解大半。\n* **低档（4–7分）**\n  * **现实盘面解读**：你在面对催促、委屈或亲密摩擦时，容易情绪瞬间上头、陷入深夜自我内耗，或者习惯筑起高墙回避沟通。从心理学视角看，这种反应通常是内心敏感、怕受伤时启动的**自我保护机制**。\n  * **市场真实体感**：你可能常常在事后很后悔——明明心里很在乎对方，话到嘴边却变成了赌气、冷战或逃避，结果把原本想靠近你的人推远了，自己事后又一个人难过。\n  * **怎么绕 / 怎么补**：千万别逼自己一夜之间脱胎换骨成“完美高情商”，那太违背人性了。先只练一个保底动作：**“20 分钟冷静熔断机制”**——以后只要感觉血压上来、委屈上头，立刻发一句“我现在有点上头，先冷静20分钟再好好跟你说”，然后放下手机去喝杯水、洗把脸。只要把最伤人的那三句气话咽下去，你的亲密关系质量立刻就能跃升一个台阶。\n\n#### 维度六：婚恋经历与期待（得分 `{D6百分}` 分）\n* **高档（10–12分）**\n  * **现实盘面解读**：你对自己的感情诉求、底线边界以及择偶市场规律有着非常清醒的认知。在行为决策学里，这代表你具备很强的**元认知能力**——既能投入感情去感受心动，也能在关键时刻跳出来客观审视一段关系到底适不适合自己。\n  * **市场真实体感**：你很难被廉价的画饼和短期热情忽悠，筛选效率极高。成熟靠谱的优质对象和你聊天时，往往会有一种“跟聪明人对话真省心”的欣赏感，推进节奏非常顺畅。\n  * **怎么用得更稳**：保持清醒是非常棒的铠甲，但在刚认识的新朋友面前，偶尔也可以把评估模式关掉 20%，多留一点轻松的好奇心和生活趣味。太像“精准核对指标”容易让气氛变紧绷，松弛下来，好缘分反而会自然流进来。\n* **中档（6–9分）**\n  * **现实盘面解读**：你对亲密关系抱有真诚美好的期待，也具备基本的判断力；目前卡住你的，往往是在**“感性心动”和“理性现实”之间反复摇摆**，或者因为接触样本还不够多，迟迟不敢下判断。\n  * **市场真实体感**：遇到条件合适的人，总觉得少了点电光火石的心动；遇到特别心动的，又忍不住担心现实托不住——于是很容易在纠结观望里错失好时机，或者拖着拖着热情就散了。\n  * **怎么补最划算**：用白纸黑字替大脑减负。今晚花 10 分钟写下你的**“3 条绝对底线”**（绝不妥协，比如人品、情绪底线、是否同城）和**“3 条弹性加分项”**（有更好、没有也无妨）。以后见新人，只要底线全过且聊天不讨厌，就给彼此 3 次线下见面的机会——把“想太多”变成“见了再说”，内耗瞬间减半。\n* **低档（3–5分）**\n  * **现实盘面解读**：你可能在过去的感情里受过消耗、实战样本偏少，或者在模糊关系里耗费了太多心力。社会心理学里的**“习得性防卫”**告诉我们，人在被耗损或长期空等后，很容易走向两个极端：要么彻底缩回舒适区懒得认识新人，要么一旦遇到一点点甜头就急着全盘托付。\n  * **市场真实体感**：你本身很有魅力，只是现阶段的“筛选雷达”还没调准——有时门关得太紧把好人挡在了外面，有时又没设门槛让消耗你的人轻易进了门。\n  * **怎么绕 / 怎么补**：把找对象从“一把定终身的豪赌”，降维成**“轻松认识新朋友的日常抽样”**。前 1 个月牢记一条铁律：**少听对方说了多少动听的话，只看对方落地做了哪三件事**（见面的频率稳不稳、愿不愿意大方公开关系、遇到实际小事时有没有替你着想）。用客观行动代替主观脑补，你立刻就能把主动权拿回自己手里。\n\n---\n\n### 模块 4：最高性价比破局方案（木桶短板跃迁指南）\n\n经济学里有一条极其有用的铁律叫**“边际效用递减规律”**——当你的长板已经做到 85 分时，想再往上拔高 5 分往往要付出十倍的时间、金钱和精力；但如果你把最拉后腿的那块短板 **`{最低维名称}`（当前 `{最低维百分}` 分）** 从不及格线拉到中上水平，你的整体印象分和上限兑现率会立刻产生**立竿见影的跃升**。\n\n* **若最低维 = D1 颜值外形**\n  * **低成本 3 步提分法**：① **先做减法再做加法**：别乱买昂贵网红护肤品或盲目跟风折腾脸，先把作息调规律、做好基础清洁保湿和发型修剪，把“疲惫感和粗糙感”去掉，人就瞬间干净了一大半；② **固定 3 套“显比例战袍”**：找一位审美不错的朋友陪你挑 3 套剪裁合身、颜色柔和（如奶白、燕麦、浅灰、藏蓝）的约会穿搭，以后出门直接套用，省心又体面；③ **练出舒展仪态**：每天靠墙站立或肩颈拉伸 10 分钟，改掉含胸驼背和低头看手机的惯性，挺拔的体态在真人见面时比精修五官更显高级。\n  * **补齐后的定位跃迁**：你的外形会从“容易被忽略的模糊项”，升级为“干净耐看的加分项”，线上线下初次破冰的通过率会明显翻倍，让你的核心长板 `{最高维名称}` 终于有机会顺畅展现出来。\n* **若最低维 = D2 家境底盘 或 D4 经济基础与城市**\n  * **低成本 3 步提分法**：① **建立“个人秩序感”**：花 1 个晚上梳理近 3 个月账单，砍掉 20% 纯粹为了解压的冲动消费，把钱留给能提升生活质感的固定项和强制储蓄；② **理清边界与城市坐标**：明确未来 3–5 年的落脚城市，同时在心里划清原生家庭与未来小家的边界，做到不背无底洞债务、不被情绪绑架；③ **用圈层补足资源**：有意识参加本城高质量的行业沙龙、读书会或轻量运动社群，把时间花在能接触到同频优质样本的环境里。\n  * **补齐后的定位跃迁**：你不再会因为现实筹码偏薄而在感情里缩手缩脚，你会呈现出一种“踏实、自洽、有清晰上升曲线”的稳重气质，更容易吸引到看重长期潜力与生活踏实感的高匹配对象。\n* **若最低维 = D3 学历与职业发展**\n  * **低成本 3 步提分法**：① **停止为过去的第一学历内耗**：进入社会 3 年后，婚恋市场最看重的是你当下的**赚钱能力和解决问题的能力**，毕业证的分量已经退居次要位置；② **启动一个 90 天“小成果计划”**：围绕你目前的工作或兴趣，选一个能带来额外收入或专业背书的小技能（如考取实用资格证、精进 AI/办公效率工具、打磨一项副业作品），做出一个看得见的真实小成绩；③ **切换展示场景**：减少只看简历条件的相亲局，多在自然社交和熟人引荐里，展示你的务实执行力与生活热情。\n  * **补齐后的定位跃迁**：当你手里握着不断成长的个人能力和稳定增收预期时，聊天时眼里自带的光彩和底气，会彻底抹平学历纸面上的那点距离，让你的择偶区间从“被动接受挑选”转向“双向平等对话”。\n* **若最低维 = D5 性格与相处方式**\n  * **低成本 3 步提分法**：① **装上“情绪缓冲阀”**：遇到分歧或委屈时，强制先暂停 20 分钟再回复消息，绝不在情绪峰值时做决定或说狠话；② **把“猜心思”改成“给提示”**：练习直接、温和地说出自己的需求和感受，哪怕一开始有点别扭，坚持 3 次你就会惊喜地发现沟通竟然可以这么省力；③ **每周做一次 5 分钟情绪日记**：写下这周最让你内耗的一件小事，分辨清楚“这是对方的问题，还是我自己的不安在放大”。\n  * **补齐后的定位跃迁**：你会彻底甩掉“谈恋爱比上班还累”的内耗魔咒，从“容易在磨合期把好牌打散”，升级为能稳稳接住 `{画像称号}`、并且把高配关系长久保鲜的高能量伴侣。\n* **若最低维 = D6 婚恋经历与期待**\n  * **低成本 3 步提分法**：① **用纸面清单代替脑内纠结**：把你最在意的 3 条底线写下来贴在备忘录里，不再凭一时上头的感觉盲目下注；② **建立“三面观察法”**：认识新人不搞长达数月的纯线上网恋，聊得来就尽早安排 1 小时轻量线下见面，通过 3 次自然接触看对方真实言行；③ **学会看行动，不看嘴**：前期重点看对方愿不愿意花时间、愿不愿意介绍进生活圈、聊未来时躲不躲闪，果断把精力撤出消耗型关系。\n  * **补齐后的定位跃迁**：你的择偶路径会从“瞎碰运气、反复踩坑”，切换成目标清晰、节奏从容的精准筛选模式，用更少的时间成本就能稳稳摸到你的真实上限。\n\n---\n\n### 模块 5：你最容易踩的 3 个隐形坑（优先抓取答题标签，不足 3 个从兜底库顺位补齐）\n\n#### A. 答题精准触发坑位库\n1. `易遇短择` / `短择信号`：**把“短期高浓度情绪”误当成“长期诚意”**\n   * **背后的心理机制**：心理学中的**“间歇性强化”**（类似老虎机效应）非常容易让人上瘾——一个人忽冷忽热、嘴很甜却总让你猜、只在特定时刻需要你，反而会刺激大脑分泌更多多巴胺，让你误以为这是“刻骨铭心的爱”。\n   * **避坑动作**：把注意力从“他对我说的情话多动听”，强制切换到 3 个硬指标——**他愿不愿意带你见核心朋友？见面时间是迁就你还是只挑他顺手的时候？一提未来规划是不是立刻转移话题？** 只要中两条，立刻把热情往回收三成，绝不替他找借口。\n2. `样本太少`：**光靠原地许愿等缘分，少了“概率抽样”的动作**\n   * **背后的心理机制**：社会学里的**“曝光效应与接触半径限制”**说明，当你的有效社交样本常年停留在个位数时，人会不自觉地陷入两种误区——要么觉得“世上没好人了”，要么好不容易遇到一个勉强及格的就押上全部期待，失去了客观比较的参照系。\n   * **避坑动作**：别再指望每天两点一线就能天降良缘。把“拓宽样本”当成和健身、看书一样的日常小事，每个月至少通过熟人引荐或靠谱兴趣局新认识 3–5 位异性，当你见过足够多不同类型的人后，选人的底气和直觉会自动回来。\n3. `阈值偏高` / `预期失衡`：**拿着“拼凑出来的完美幻影”，去审视现实里的活人**\n   * **背后的心理机制**：行为经济学称之为**“锚定偏差”**——见过 A 的颜值、B 的大方、C 的体贴，或者刷多了社交平台上包装过的完美伴侣后，大脑会悄悄把每个人的最高点拼成一个“虚拟理想人”。结果现实里遇到一个综合 80 分的靠谱好人，你却总觉得“差了点意思”。\n   * **避坑动作**：每次觉得对方“哪里不够完美”时，立刻问自己一句：“如果把这一个缺点去掉，他对应的现实价码我愿意拿什么去换？”想明白“缺点往往是优点的伴生品”，你会瞬间通透很多。\n4. `前置透支` / `落差信号`：**把“追求期溢价”错当成了“永久常态”**\n   * **背后的心理机制**：经济学视角下，追求期本质上属于高投入的“营销获客阶段”，双方为了留住好印象，往往会拿出超出日常负荷的精力、情绪和预算；确定关系后回归平淡平等，很多时候是回归理性均衡，并不一定等于变心。但如果是从“大额付出”瞬间跌成“极端抠搜、拒绝任何责任”，那就是典型的短择撤退信号。\n   * **避坑动作**：前期既不要靠透支自己去讨好换取喜欢，也不要被对方过度夸张的前置画饼冲昏头脑。多去看看对方工作疲惫、没有刻意打扮、面对日常小麻烦时的本来面目，那个才是你未来要朝夕相处的真实版本。\n5. `平台光环`：**把“公司和名校抬头”当成了个人底牌**\n   * **背后的心理机制**：大厂、体面单位或名校背书很亮眼，认知心理学里的**“光环效应”**有时会让连我们自己都产生错觉——下意识把抬头当成稳固的个人护城河，忽略了打磨真正能带得走的沟通力、生活能力和独立变现力。\n   * **避坑动作**：偶尔跳出单位滤镜问自己：“如果明天名片上没有这个抬头，我最让另一半欣赏的 3 个真实特质是什么？”把这些属于你自己的硬实力和生活温度练扎实，你的魅力才不会随行业周期贬值。\n6. `消费端涨见识`：**在消费体验上拉高了眼界，却没在识人上拉高定力**\n   * **背后的心理机制**：高频接触精致餐厅、轻奢消费和高端度假，会迅速拉高大脑的**享乐适应阈值**。如果潜意识里把“谁愿意为这些高消费买单”当成衡量爱意的唯一标尺，很容易把真正踏实过日子的务实派筛出去，反而招来擅长用钱买短期体验的局。\n   * **避坑动作**：自己挣钱享受高品质生活完全没问题，但选伴侣时记得把“消费默契”和“人品托底”分开看——能带你吃贵餐厅的人很多，愿意在生病、低谷、平淡日常里稳稳接住你的人，才真正稀缺。\n7. `现金流偏紧`：**家庭底子不错，但恋爱日常显得“手头紧”**\n   * **背后的心理机制**：社会学里的**“可见性信号”**原理表明，潜在伴侣在初识阶段看不到你家不动产的房产证，{对方}唯一能真实感知到的，是约会时你的大方程度、生活松弛感和遇事时的从容度。资产很厚但日常现金流偏紧，在体感上很容易被误判为“条件吃紧”或“不够上心”。\n   * **避坑动作**：提前给自己留出一笔独立自主的“社交与恋爱体验金”，不靠家里临时审批也能从容买单、体面准备心意小礼物——手里有活钱，你在约会里的松弛感和自信度会瞬间翻倍。\n8. `言行割裂` / `全都要`：**嘴上说『只要人品好』，心里其实全都要**\n   * **背后的心理机制**：心理学称之为**“社会期许偏差”**——因为怕显得自己太现实或太颜控，嘴上总说“只要人品好、对我好就行”，结果真遇到人品很好但外形或家境普通的对象时，潜意识里又极其抗拒，最后既折磨自己又耽误别人。\n   * **避坑动作**：关起门来对自己绝对诚实一次。喜欢好看的、在意经济稳妥的，都是极正常的人性需求，完全不需要羞耻。大方承认你最核心的那两项刚需，按真实需求精准筛选，你反而能早很多遇到真正合心意的人。\n9. `易被情绪拿捏` / `单向消耗` / `投入失衡`：**陷入“沉没成本谬误”，靠过度付出换留下来**\n   * **背后的心理机制**：行为经济学里的**“沉没成本效应（Sunk Cost Fallacy）”**让人极难割舍已经投入过大量时间、眼泪和金钱的关系——越是不甘心，就越想再多迁就一点、再多给一次机会，结果把关系推向彻底失衡。\n   * **避坑动作**：做一个极其简单的“双向测试”——接下来 7 天，停止所有单方面的过度讨好、主动找话题和无底线让步，回归自然平等的节奏。如果对方立刻察觉并主动向你走来，说明关系还有救；如果对方顺势冷淡消失，恭喜你用 7 天省下了未来 3 年的青春。\n10. `节奏模糊`：**把“先处着看”拖成了无休止的内耗**\n    * **背后的心理机制**：心理学中的**“蔡格尼克效应”**指出，人类大脑对“未完成、没定论”的事情会持续消耗后台精力。一段长期停留在暧昧期、既不确定关系又不明确退出的拉扯，比干脆利落地结束要耗神十倍。\n    * **避坑动作**：给每一段认真接触设立一个清晰的“内部观察期”（建议 45–60 天）。到期时自然沟通一次彼此的定位与步调，同频就大大方方升级关系，不同频就体面道别，绝不把宝贵的时间窗耗在无意义的拉扯里。\n\n#### B. 通用兜底坑（触发标签不足 3 个时顺位补足）\n* **兜底坑 1：只看对方心情好时的“上限”，忘了检验压力大时的“底线”**\n  * **心理机制**：热恋期和顺境里，人人都容易展现礼貌与温柔（社会学称之为人格的“前台表演”）。真正决定婚后日子苦不苦的，是堵车、加班、意见不合、手头紧等“后台失控时刻”，对方是迁怒冷暴力，还是能稳住情绪解决问题。\n  * **避坑动作**：确定长期关系前，一定要共同经历一两次真实的协作场景（比如一起规划一次短途出行、共同处理一件突发小状况），那一次观察胜过聊三个月微信。\n* **兜底坑 2：还没摸清真实人品，就急着在脑海里“过完一生”**\n  * **心理机制**：心理学里的**“投射效应”**会让我们在刚遇到一个有好感的人时，迅速把对方脑补成完美的灵魂伴侣，忽略眼前真实存在的裂痕。\n  * **避坑动作**：前期刻意保持“慢半拍”的心态——给对方留出至少 3 个月的真实观察窗口，允许自己喜欢对方，但把“托付终身”的决定留给时间去验证。\n* **兜底坑 3：拿着闺蜜、亲戚或网络的尺子，量自己要穿一辈子的鞋**\n  * **心理机制**：**从众压力与社会比较**很容易让人为了“发朋友圈好看”“让父母有面子”而选了一个外在光鲜、关起门来却无比窒息的伴侣。\n  * **避坑动作**：选对象不是交一份给外人打分的考卷。每次犹豫时闭上眼问自己：抛开所有人的眼光，每天下班回家推开门看到这个人，我是觉得松了一口气，还是心里发紧？答案就在你的身体反应里。\n\n---\n\n### 模块 6：30 天可执行行动计划（基于「最优停止理论」的落地 SOP）\n\n在数学与决策心理学里，有一个非常经典的模型叫**“最优停止理论”（俗称“麦穗原理”）**：如果你走过一片麦田只能摘一株麦穗且不能回头，最科学的策略是分两步走——**先用前一段窗口期认真抽样、摸清市场真实水位，再在后续样本里果断锁定超越前期基准的那一个**，既能避免仓促下手，也不至于一路挑到最后两手空空。\n\n#### 线路 A：单身拓展版（Q8 选 A/B 调用）\n* **第 1 周｜校准雷达，给标准做减法**\n  * **具体动作**：拿出一张纸（或手机备忘录），写下你脑子里对理想伴侣的所有要求，然后狠心**划掉最不核心的 2 条**，只保留 3 条不可动摇的底线；顺手翻出或周末拍 3 张自然、光线柔和、显精气神的生活照，更新一下自己的社交展示面或相亲名片。\n  * **小贴士**：照片贵在“真实松弛的活人感”，远胜于过度磨皮的网红精修图。\n* **第 2 周｜打开水龙头，科学扩充有效样本**\n  * **具体动作**：启动“双轨拓展”——主动向 2 位眼光靠谱、生活圈正派的朋友/同事释放脱单信号（明确告诉他们你在意的 2 个核心点），同时报名参加 **1 场高质量线下轻量社交**（如城市徒步、羽毛球局、读书分享会、行业交流或朋友组的熟人小饭局），目标是自然认识 **3–5 位** 能说上话的新异性。\n  * **小贴士**：出门前给自己定个轻松的小目标——今天就是去认识几个有趣的新朋友，别背着“必须找到结婚对象”的包袱，你的状态越松弛，吸引力越强。\n* **第 3 周｜轻量线下破冰，破除文字滤镜**\n  * **具体动作**：从新认识或近期联系的样本里，挑出最顺眼的 **2–3 位**，各约一次 **60–90 分钟的轻量线下见面**（工作日下班喝杯咖啡、吃顿简餐，或周末下午逛个展）。不搞动辄大半天的高成本大餐，双方都没压力、随时可体面收尾。\n  * **小贴士**：线下见面不用端着表演完美，重点放在观察对方的眼神交流、倾听习惯，还有对待服务员这些细节里的真实教养。\n* **第 4 周｜三题客观复盘，留优放手**\n  * **具体动作**：每次见面回家后，花 5 分钟认真回答这 **3 个复盘问题**：\n    1. 和{对方}面对面待的这 1 小时里，我整体是**放松舒展的**，还是**紧绷费劲的**？\n    2. {对方}聊天时的言行前后一致吗？面对工作、家庭或未来规划时，是坦诚自然还是刻意回避？\n    3. 如果摘掉“年龄焦虑”和“外部条件滤镜”，我发自内心愿不愿意再拿出一个周末和{对方}单独相处？\n  * **落地规则**：三条里只要有两条答“否”，就礼貌感谢、果断翻篇；三条全“是”，就大方推进到下一次半日深度相处。\n\n#### 线路 B：关系推进与核对版（Q8 选 C/D 调用）\n* **第 1 周｜跳出滤镜，给关系做一次冷静体检**\n  * **具体动作**：找一个安静的晚上，花 15 分钟在备忘录写下两栏——左边写“这段关系里让我最安心、最被滋养的 3 件具体小事”，右边写“反复让我心里发堵、卡住推进的 2 个真实问题”。同时客观核对 3 个诚意信号：见面频率是否稳定、是否自然公开给核心圈子、聊及未来规划是否积极回应。\n* **第 2 周｜一次松弛、不带指责的深度对齐**\n  * **具体动作**：挑一个双方吃饱喝足、气氛轻松的周末晚上，不用质问或逼宫的语气，用分享的口吻自然开启一次对话：“跟你在一起这段时间挺开心的，我也想听听你对接下来一两年生活、城市和我们关系的真实想法。”\n  * **小贴士**：聊的时候重点听对方有没有把你自然地算进具体的时间线里，漂亮承诺听听就好。\n* **第 3 周｜安排一次“轻协作压力测试”**\n  * **具体动作**：共同完成一件需要分工配合的小事（比如一起采购做一顿饭、共同策划并完成一次近郊一日游、或一起整理规划某件生活琐事）。仔细感受：当出现迷路、排队、意见分歧等小意外时，{对方}是甩脸推责，还是愿意笑着和你一起扛、照顾你的感受？\n* **第 4 周｜顺势定调，告别摇摆内耗**\n  * **具体动作**：如果双向诚意与相处体感都很稳，这一周主动给{对方}一次真诚的正向反馈，并共同敲定一个看得见的小约定（如见彼此好朋友、规划下一次假期或明确关系节奏）；如果核心底线被反复敷衍、对方只享受好处不愿承担任何推进，就果断收回过度投入，把精力重新聚焦回自己的事业、生活和扩充新样本上。\n\n---\n\n### 模块 7：写给你的收尾定心丸\n> 看到这里，其实你已经比绝大多数在感情里盲目焦虑的人清醒得多了。\n> 这份报告里的“择偶定位上限”，就像一张帮你看清地形、少走弯路的导航图，你可以随时根据自己的步调去调整方向。感情里没有百分百包赢的保证，但**看清手里的牌、选对取舍方向、持续做小步迭代**，一定会把好运气稳稳拉到你这边。\n> 今天不用想太远，把上面第 1 周那件最小的事做完，你就已经迈出了改变节奏的第一步。\n\n---\n\n";
+
+</script><script>
+const makeReport = (() => {
+  const firstSourceLine = 408;
+  const source = REPORT_SOURCE.split(/\r?\n/);
+  const at = line => source[line - firstSourceLine].trim();
+  const selectors = {
+    introduction:410, position:416, gap:448, dimensions:500,
+    breakthrough:588, pitfalls:610, plan:657, close:691
+  };
+  const dimensionStarts = [502,516,530,544,558,572];
+  const bandOffsets = {高:1,中:5,低:9};
+  // D2 and D4 intentionally use the same intervention in the manuscript.
+  const interventions = [593,596,599,596,602,605];
+  const pitfalls = [];
+  for(let n=613;n<=640;n+=3){
+    pitfalls.push({line:n,tags:Array.from(at(n).matchAll(/\x60([^\x60]+)\x60/g),m=>m[1])});
+  }
+  const defaults = [645,648,651];
+
+  function variables(r) {
+    const substitutions = {
+      '画像称号':r.profile.title,
+      '一句话上限画像':r.profile.text,
+      '对方':r.sex==='F'?'他':'她',
+      'T1':r.t1,
+      'T2':r.t2,
+      'Q1颜值档位':r.picked[1].text,
+      'Q2对应档位':r.picked[2].text,
+      'Q5学历':r.picked[5].text,
+      'Q6城市类型':r.picked[6].text,
+      'Q7房车状态':r.picked[7].text
+    };
+    const ranks = {'最高维':r.desc[0],'次高维':r.desc[1],'最低维':r.asc[0],'次低维':r.asc[1]};
+    for(const [rank,i] of Object.entries(ranks)) {
+      substitutions[rank+'名称']=Quiz.names[i];
+      substitutions[rank+'百分']=r.perc[i];
+    }
+    r.perc.forEach((value,i)=>{substitutions['D'+(i+1)+'百分']=value;});
+    return substitutions;
+  }
+
+  function stripMarkup(raw) {
+    return raw.replace(/^(?:#+ |\* |> )/,'').replaceAll('**','').replaceAll('\x60','')
+      .replace(/^\*(\(.*\))\*$/,'$1');
+  }
+
+  return function assembleReport(r) {
+    const tokens=variables(r);
+    const tags=new Set(r.tags);
+    const groups=[];
+    let current;
+    function render(markdown) {
+      return stripMarkup(markdown).replace(/\{([^}]+)\}/g,(_,name)=>{
+        if(!Object.hasOwn(tokens,name)) throw Error('Unknown report variable '+name);
+        return tokens[name];
+      });
+    }
+    function section(titleLine) {
+      const title=at(titleLine).replace(/（优先抓取答题标签，不足 3 个从兜底库顺位补齐）$/,'');
+      current={name:render(title),titleLine,lines:[],kinds:[],sourceLines:[]};
+      groups.push(current);
+    }
+    function add(line,kind='text',markdown=at(line)) {
+      current.lines.push(render(markdown));
+      current.kinds.push(kind);
+      current.sourceLines.push(line);
+    }
+    function block(first,last) {
+      for(let line=first;line<=last;line++) {
+        const text=at(line);
+        if(!text || text==='---') continue;
+        const heading=/^#### |^\* \*\*第 [1-4] 周｜|^\*\*[①②③]/.test(text);
+        const label=/^\* \*\*你的(?:天花板|现实最优解|兜底盘)|^\d+\. \*\*第[一二]段距离/.test(text);
+        add(line,heading?'heading':label?'label':'text');
+      }
+    }
+
+    section(selectors.introduction);
+    block(411,412);
+    section(selectors.position);
+    block(418,432);
+    const primary = 433+r.desc[0];
+    add(primary,'text',at(primary).replace(/^\* \*\*若最高维 = D\d .*?\*\*：/,''));
+    block(440,444);
+
+    section(selectors.gap);
+    block(450,463);
+    const quadrant=465+(r.sex==='F'?0:16)+'ABCD'.indexOf(r.quadrant)*4;
+    add(quadrant,'heading');
+    block(quadrant+1,quadrant+3);
+
+    section(selectors.dimensions);
+    dimensionStarts.forEach((start,i)=>{
+      add(start,'heading');
+      const band=start+bandOffsets[r.bands[i]];
+      add(band,'label');
+      for(let n=band+1;n<=band+3;n++) {
+        const text = at(n).replace(/\*\(若触发 \x60现金流偏紧\x60 标签则插入：(.+?)\)\* /,
+          (_,aside)=>tags.has('现金流偏紧')?aside+' ':'');
+        add(n,'text',text);
+      }
+    });
+
+    section(selectors.breakthrough);
+    add(590);
+    const low=interventions[r.asc[0]];
+    block(low,low+1);
+
+    section(selectors.pitfalls);
+    // One entry per matching pit, in manuscript order, then sequential fallbacks.
+    const matched=pitfalls.filter(p=>p.tags.some(tag=>tags.has(tag))).map(p=>p.line);
+    for(const n of matched.concat(defaults).slice(0,3)) {
+      const title=stripMarkup(at(n)).split('：').slice(1).join('：');
+      add(n,'heading',title);
+      block(n+1,n+2);
+    }
+
+    section(selectors.plan);
+    add(659);
+    const route = r.single?661:678;
+    add(route,'heading',at(route).replace(/（Q8 选 [ABCD]\/[ABCD] 调用）$/,''));
+    if(r.single) block(662,676);
+    else block(679,687);
+
+    section(selectors.close);
+    block(692,694);
+    return groups;
+  };
+})();
+
+</script><script>
+'use strict';
+const app=document.querySelector('#app'), modal=document.querySelector('#modal'), box=document.querySelector('#dialog-content');
+const stateKey='match-study-session-v2-paid';
+const fresh=()=>({page:'home',step:0,sex:'',answers:{},done:false});
+let state=fresh(), posterCache={},noticeTimer,waitTimer, sampleIndex=0;
+const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const who=s=>s.replaceAll('{对方}',state.sex==='F'?'他':'她');
+function imgFor(key,hook='') {
+  const id=key+'|'+hook;
+  return posterCache[id] || (posterCache[id]=Poster.draw(key,hook));
+}
+const sampleKeys=['M4-D','F4-D','F4-C'];
+const setClick=(id,fn)=>document.getElementById(id)?.addEventListener('click',fn);
+function persist(){try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch{}}
+function restore(){
+  try{
+    const saved=sessionStorage.getItem(stateKey);
+    const s=JSON.parse(saved);
+    if(!s || !['home','gender','quiz','result','report'].includes(s.page))return;
+    if(s.sex && !['F','M'].includes(s.sex))return;
+    if(!Number.isInteger(s.step)||s.step<0||s.step>19||typeof s.answers!=='object'||!s.answers)return;
+    if(['quiz','result','report'].includes(s.page)&&(!s.sex||!s.step))return;
+    if(s.done || s.page==='result' || s.page==='report'){
+      if(!s.sex || s.step!==19)return;
+    }
+    if(s.sex)for(let i=1;i<=19;i++){
+      const q=Quiz.route(i,s.answers),v=s.answers[q],required=['result','report'].includes(s.page)||s.done===true||i<s.step;
+      if(v===undefined&&!required)continue;
+      if(!Number.isInteger(v)||!Quiz.getOptions(q,s.sex)[v])return;
+    }
+    state=s;
+    state.done=s.done===true || ['result','report'].includes(s.page);
+  }catch{}
+}
+function goto(page){state.page=page;persist();render();window.scrollTo(0,0);app.focus({preventScroll:true});}
+function popup(title,body){
+  box.innerHTML='<h2 id="dialog-title">'+html(title)+'</h2>'+body;
+  if(!modal.open)modal.showModal();
+}
+function notice(message){const el=document.querySelector('#notice');el.textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.textContent='',3200);}
+setClick('dismiss',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();}});
+setClick('help',()=>popup('测评说明','<ul class="info-list"><li>可以测自己，也可以替一位熟悉的朋友回答。按被测者的性别进入对应路线，每次共 19 道题。</li><li>前 17 题计入六个维度，最后两道取舍题决定画像方向。可以返回修改选项。</li><li>画像中的年龄、职业和收入是预设的娱乐情景。</li><li>进度保存在当前标签页。答完 19 道题后，点「查看完整报告」即可阅读按本次答案生成的报告。</li></ul>'));
+setClick('foot-help',()=>document.getElementById('help').click());
+setClick('brand',()=>{clearTimeout(waitTimer);goto('home');});
+function startGender(){
+  goto('gender');
+}
+function newRun(sex){
+  state={...fresh(),sex,step:1};goto('quiz');
+}
+function previewStack(){
+  const container=document.getElementById('deck');
+  container.innerHTML=sampleKeys.map((key,index)=>{
+    const depth=(index-sampleIndex+sampleKeys.length)%sampleKeys.length;
+    const name=COPY.profiles[key].title;
+    return '<button class="sample depth-'+depth+'" data-sample="'+key+'" aria-label="'+html(depth?'切换到'+name:'放大'+name+'示例')+'"'+(depth?' tabindex="-1"':'')+'><img src="'+imgFor(key)+'" alt="'+html(depth?'':name+'。'+COPY.profiles[key].text)+'"></button>';
+  }).join('');
+  container.querySelectorAll('[data-sample]').forEach((button,i)=>button.onclick=()=>{
+    if(i!==sampleIndex){sampleIndex=i;previewStack();return;}
+    const k=sampleKeys[i],p=COPY.profiles[k];
+    popup('画像卡示例','<img class="poster popup-poster" src="'+imgFor(k)+'" alt="'+html(p.title+'。'+p.text)+'">');
+  });
+  document.querySelector('#sample-position').textContent=(sampleIndex+1)+' / '+sampleKeys.length;
+}
+function home(){
+  const resume=state.sex && state.step>0;
+  const startText=resume?(state.done?'查看我的结果卡':'继续上次测评'):'开始测试';
+  app.innerHTML=`
+    <section class="cover">
+      <div class="issue"><span>THE POSITIONING TEST · VOL.01</span><span>01 / 19</span></div>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="english">— Where is your ceiling? —</p>
+          <h1>测一测你的<br>择偶定位<em>上限</em></h1>
+          <div class="accent-row">
+            <canvas aria-hidden="true" id="cover-art" width="540" height="380"></canvas>
+            <span class="seal"><b>56</b><span>种上限画像</span></span>
+          </div>
+        </div>
+        <section class="showcase" aria-label="画像卡预览">
+          <div class="deck" id="deck"></div>
+          <div class="deck-controls"><span>画像卡示例 <b id="sample-position" aria-live="polite"></b></span>
+            <button class="link" id="switch-sample">换一张</button>
+          </div>
+        </section>
+        <div class="cover-action">
+          <button id="start" class="primary hero-cta">`+startText+`</button>
+          <p class="hint">凭第一直觉选 · 马上出画像</p>
+        </div>
+      </div>
+      <div class="folio">Follow your first instinct</div>
+    </section>`;
+  const canvas=document.getElementById('cover-art');
+  ACArt.anchor(canvas.getContext('2d'),'cups',270,196,1.28,'#AE5F65');
+  previewStack();
+  setClick('switch-sample',()=>{sampleIndex=(sampleIndex+1)%sampleKeys.length;previewStack();});
+  setClick('start',()=>resume?goto(state.done?'result':'quiz'):startGender());
+}
+function gender(){
+ 
+ app.innerHTML='<section class="screen"><div class="eyebrow">开始测评</div><div class="question-box"><h1>这次测的是女生还是男生？</h1><p class="subtle">选被测者的性别，进入对应的题目和计分路线。</p><div class="gender-grid">'+[['F','女生','查看女生画像'],['M','男生','查看男生画像']].map(([key,t,d])=>'<button class="gender" data-sex="'+key+'"><b>'+t+'</b><small>'+d+'</small></button>').join('')+'</div><button id="backHome" class="link">返回首页</button></div></section>';
+ app.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{if(b.dataset.sex===state.sex&&state.step){state.step=1;goto('quiz');}else newRun(b.dataset.sex);});setClick('backHome',()=>goto('home'));
+}
+function question(){
+ const step=state.step,q=Quiz.route(step,state.answers),data=COPY.questions[q],options=Quiz.getOptions(q,state.sex);
+ const progress= step<=7?'盘点基础牌面中 · 放心按真实第一感觉选':step<=13?'已根据你的回答切换专属路线 · 越往后越贴合你':step<=17?'马上揭晓 · 再看看你真实的相处模式':'最后两道灵魂二选一 · 决定你的天花板方向';
+ const choice=state.answers[q];
+ 
+ app.innerHTML='<section class="screen"><div class="q-head"><span class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线</span><span>第 '+step+' / 19 题</span></div><div class="progress" aria-hidden="true"><i style="width:'+step/19*100+'%"></i></div><div class="question-box"><div class="subtle">'+progress+'</div><h1 id="question-title">'+html(data.text)+'</h1><div class="options" role="group" aria-labelledby="question-title">'+options.map((o,i)=>'<button class="option'+(i===choice?' selected':'')+'" aria-pressed="'+(i===choice)+'" data-opt="'+i+'"><span class="letter" aria-hidden="true">'+String.fromCharCode(65+i)+'</span><span>'+html(who(o.text))+'</span></button>').join('')+'</div><div class="q-actions"><button class="secondary" id="prev">上一步</button><button class="primary" id="next" '+(choice===undefined?'disabled':'')+'>'+(step===19?'查看我的结果':'下一题')+'</button></div></div></section>';
+ const buttons=app.querySelectorAll('[data-opt]');buttons.forEach((b,i)=>b.onclick=()=>{
+   state.answers=Quiz.revise(state.answers,step,i);persist();
+   buttons.forEach((btn,j)=>{btn.classList.toggle('selected',i===j);btn.setAttribute('aria-pressed',String(i===j));});document.querySelector('#next').disabled=false;
+ });
+ setClick('prev',()=>{if(state.step===1){goto('gender');return;}state.step--;goto('quiz');});
+ setClick('next',()=>{if(state.answers[q]===undefined)return;if(step===19){state.done=true;state.page='result';persist();state.page='wait';render();window.scrollTo(0,0);app.focus({preventScroll:true});return;}state.step++;goto('quiz');});
+}
+function saveCard(r){
+ const a=document.createElement('a');a.href=imgFor(r.key,r.hook);a.download='择偶定位测评-'+r.profile.title+'.png';document.body.append(a);a.click();a.remove();
+ notice('已请求保存 PNG，可在浏览器下载中查看'); 
+}
+function result(){
+ const r=Quiz.score(state.sex,state.answers);
+ app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html('第 '+r.tier+' 档，'+r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div><section class="report-access"><h2>想知道“为什么是这个上限”？</h2><ul><li>逐项拆解六个维度的得分和权重</li><li>看看哪些回答对应三个常见误区</li><li>拿到适合你当前状态的 30 天行动清单</li></ul><button id="read" class="primary">查看完整报告</button></section></div></div></section>';
+ setClick('save',()=>saveCard(r));setClick('again',()=>{state=fresh();startGender();});setClick('read',()=>goto('report'));
+}
+function report(){
+  if(!state.done || !state.sex || state.step!==19){goto('home');return;}
+  const r=Quiz.score(state.sex,state.answers);
+  const sections=makeReport(r);
+  const contents=sections.map((g,index)=>{
+    const body=g.lines.map((s,i)=>{
+      const kind=g.kinds?.[i];
+      const tag=kind==='heading'?'h3':kind==='label'?'h4':'p';
+      return '<'+tag+'>'+html(s)+'</'+tag+'>';
+    }).join('');
+    return '<section id="part-'+index+'"><h2>'+html(g.name)+'</h2>'+body+'</section>';
+  }).join('');
+  const links=sections.map((g,i)=>'<a href="#part-'+i+'">'+html(g.name)+'</a>').join('');
+  app.innerHTML='<article class="report">'+
+    '<div class="eyebrow">'+(r.sex==='F'?'女生线':'男生线')+' · 第 '+r.tier+' 档 · 本次作答</div>'+
+    '<h1>'+html(r.profile.title)+' · 深度定位报告</h1>'+
+    '<div class="actions"><button id="seeCard" class="secondary">返回结果卡</button><button id="newReport" class="secondary">重新答题</button></div>'+
+    '<details class="toc"><summary>报告目录</summary>'+links+'</details>'+contents+
+    '<button class="link" id="report-top">回到报告开头</button></article>';
+  setClick('seeCard',()=>goto('result'));
+  setClick('newReport',()=>{state=fresh();startGender();});
+  setClick('report-top',()=>window.scrollTo(0,0));
+}
+function render(){
+ document.body.classList.toggle('on-cover',state.page==='home');
+ if(state.page==='wait'){app.innerHTML='<section class="wait"><div class="loading-bar" aria-hidden="true"></div><h1>正在核对你的 6 大维度牌面……</h1><p>正在匹配你的择偶上限画像……</p></section>';waitTimer=setTimeout(()=>goto('result'),520);return;}
+ ({home,gender,quiz:question,result,report}[state.page]||home)();
+}
+restore();render();
+
+</script>
+</body></html>
