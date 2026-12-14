@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf6ee">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf6ee">
 <meta name="description" content="用 19 道情景题梳理择偶偏好，保存属于你的结果卡。">
 <title>择偶定位上限测评</title>
 <style>
@@ -1127,15 +1127,15 @@ const COPY = {
   },
   "F4-B": {
    "title": "顶配领航型",
-   "text": "29–36岁、外形挺拔精致的中帅偏大帅，行业头部高管、投资人或成功创业者，年入百万级以上，认知维度高、资源调动能力强，自带向上带动力。"
+   "text": "29–36岁、外形挺拔精致的大帅，行业头部高管、投资人或成功创业者，年入百万级以上，认知维度高、资源调动能力强，自带向上带动力。"
   },
   "F4-C": {
    "title": "稀缺全能型",
-   "text": "28–34岁、阳光俊朗、自律有型的中帅偏大帅，名校高薪加殷实家庭托底，能力出众却毫无傲气，情绪价值与现实托举能同时给到位。"
+   "text": "28–34岁、阳光俊朗、自律有型的大帅偏顶帅，名校高薪加殷实家庭托底，能力出众却毫无傲气，情绪价值与现实托举能同时给到位。"
   },
   "F4-D": {
    "title": "惊艳松弛型",
-   "text": "26–33岁、骨相优越、走到哪都亮眼的大帅，家境宽裕且自身在优势赛道站稳脚跟，审美顶级、松弛大方，既能满足心动幻想又有真实底气。"
+   "text": "26–33岁、骨相优越、走到哪都亮眼的顶帅，家境宽裕且自身在优势赛道站稳脚跟，审美顶级、松弛大方，既能满足心动幻想又有真实底气。"
   },
   "M1-A-E": {
    "title": "温婉宜家型",
@@ -1239,20 +1239,20 @@ const COPY = {
   },
   "M4-B": {
    "title": "双高女神型",
-   "text": "26–33岁、冷艳精致、气场在线的中美偏大美，顶尖名校加高薪核心岗或优秀创业者，资产与能力双在线，头脑清醒、强强联合的绝佳拍档。"
+   "text": "26–33岁、冷艳精致、气场在线的大美，顶尖名校加高薪核心岗或优秀创业者，资产与能力双在线，头脑清醒、强强联合的绝佳拍档。"
   },
   "M4-C": {
    "title": "稀缺甜美型",
-   "text": "23–29岁、皮肤状态极佳、灵动甜美的中美偏大美，家境优渥无负担、工作体面轻松，从小被爱长大所以真诚大方，颜值与松弛感双双拉满。"
+   "text": "23–29岁、皮肤状态极佳、灵动甜美的大美偏顶美，家境优渥无负担、工作体面轻松，从小被爱长大所以真诚大方，颜值与松弛感双双拉满。"
   },
   "M4-D": {
    "title": "顶配明艳型",
-   "text": "22–28岁、骨相绝佳、人群中一眼锁定的大美，家境宽裕或个人商业价值极高，见识广、审美顶级，站在身边就是无可替代的风景与底气。"
+   "text": "22–28岁、骨相绝佳、人群中一眼锁定的顶美，家境宽裕或个人商业价值极高，见识广、审美顶级，站在身边就是无可替代的风景与底气。"
   }
  },
  "hooks": [
-  "提醒：你手里的长板很亮眼，但有一个维度正在悄悄拖你后腿，拉低了这个上限的真实兑现率。",
-  "提醒：你整体很稳没有硬伤，但有一个关键维度还差一口气，补上它上限还能再往上抬一截。"
+  "你手里有张王牌，但也有一块短板正在悄悄拉低上限——到底是哪一块，完整报告里直接点名了。",
+  "你整体很稳没有硬伤，但离再往上抬一档只差临门一脚。到底差在哪，完整报告里写清楚了。"
  ]
 };
 
@@ -1637,7 +1637,7 @@ const Poster = (() => {
     label(highlight,x,603,titleFont,dark);
     x+=c.measureText(highlight).width;
     label('型',x,603,titleFont);
-    let tagEnd=capsule('第 '+tier+' 档',96,718);
+    let tagEnd=96;
     if(!hook && sampleTags[key]){
       for(const tag of sampleTags[key])tagEnd=capsule(tag,tagEnd,718);
     }
@@ -1879,13 +1879,13 @@ function saveCard(r){
 }
 function intent(r){
  const recorded=track('interest');
- const message=recorded?'你的解锁意愿已记录在本机。你可以先把免费的结果卡保存下来。':'当前浏览器未能保存这次意愿。你仍可保存免费的结果卡。';
- popup('深度定位报告即将上线','<p>'+message+'</p><button id="save-modal" class="primary">好的，先存结果卡</button>');
+ const message='前往小红书搜索「小狗日记本📕」，进入主页店铺拍下 ¥9.9 详细报告，系统 24 小时自动发货完整版入口，随时可看～';
+ popup('解锁完整深度定位报告','<p>'+message+'</p><button id="save-modal" class="primary">知道了</button>');
  setClick('save-modal',()=>{modal.close();saveCard(r);});
 }
 function result(){
  const r=Quiz.score(state.sex,state.answers);
- app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html('第 '+r.tier+' 档，'+r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div><section class="unlock"><h2>想知道“为什么是这个上限”？</h2><ul><li>逐项拆解六个维度的得分和权重</li><li>看看哪些回答对应三个常见误区</li><li>拿到适合你当前状态的 30 天行动清单</li></ul><button id="unlock" class="primary">¥9.9 解锁深度定位报告</button><small class="subtle">验证期仅登记意愿，点击不会扣费。</small></section></div></div></section>';
+ app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html(r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><section class="unlock"><h2>你的上限为什么卡在这里？</h2><ul><li>哪个维度在悄悄拖后腿，报告里直接点名</li><li>你踮脚够得到谁、稳稳适合谁，三档坐标全拆清</li><li>照着做 30 天把短板补上，上限还能再往上抬一截</li></ul><button id="unlock" class="primary">¥9.9 看完整报告</button><small class="subtle">前往小红书主页「小狗日记本📕」店铺拍下，系统24小时自动发货</small></section><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div></div></div></section>';
  setClick('save',()=>saveCard(r));setClick('again',()=>{state=fresh();startGender();});setClick('unlock',()=>intent(r));
 }
 function render(){
