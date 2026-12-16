@@ -1793,7 +1793,7 @@ setClick('brand',()=>{clearTimeout(waitTimer);goto('home');});
 function track(action,...args){
   if(state.inherited && state.done){
     if(action!=='interest')return false;
-    try{localStorage.setItem('heyi-interest-v1.'+state.run,JSON.stringify({type:'unlock_intent',price:9.9}));return true;}catch{return false;}
+    try{localStorage.setItem('heyi-interest-v1.'+state.run,JSON.stringify({type:'unlock_intent',price:5.9}));return true;}catch{return false;}
   }
   return Metrics[action](state.run,...args);
 }
@@ -1879,13 +1879,13 @@ function saveCard(r){
 }
 function intent(r){
  const recorded=track('interest');
- const message='前往小红书搜索「小狗日记本📕」，进入主页店铺拍下 ¥9.9 详细报告，系统 24 小时自动发货完整版入口，随时可看～';
+ const message='前往小红书搜索「小狗日记本📕」，进入主页店铺拍下 ¥5.9 详细报告，系统 24 小时自动发货完整版入口，随时可看～';
  popup('解锁完整深度定位报告','<p>'+message+'</p><button id="save-modal" class="primary">知道了</button>');
  setClick('save-modal',()=>{modal.close();saveCard(r);});
 }
 function result(){
  const r=Quiz.score(state.sex,state.answers);
- app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html(r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><section class="unlock"><h2>完整报告内容包括但不限于：</h2><ul><li>在现实生活中，如何识别那个潜在的TA？</li><li>朝哪个方向努力，才能接触到更心仪的TA？</li><li>如何在30天内，让自己的择偶上限再上升一级？</li></ul><button id="unlock" class="primary">¥9.9 看完整报告</button><small class="subtle">前往小红书主页「小狗日记本📕」店铺拍下，系统24小时自动发货</small></section><section class="unlock save-box"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div></section></div></div></section>';
+ app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html(r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><section class="unlock"><h2>完整报告内容包括但不限于：</h2><ul><li>在现实生活中，如何识别那个潜在的TA？</li><li>朝哪个方向努力，才能接触到更心仪的TA？</li><li>如何在30天内，让自己的择偶上限再上升一级？</li></ul><button id="unlock" class="primary">¥5.9 看完整报告</button><small class="subtle">前往小红书主页「小狗日记本📕」店铺拍下，系统24小时自动发货</small></section><section class="unlock save-box"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div></section></div></div></section>';
  setClick('save',()=>saveCard(r));setClick('again',()=>{state=fresh();startGender();});setClick('unlock',()=>intent(r));
 }
 function render(){
