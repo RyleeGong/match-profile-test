@@ -1248,7 +1248,7 @@ const COPY = {
   }
  },
  "hooks": [
-  "你手里有张王牌，但也有一块短板正在悄悄拉低上限——到底是哪一块，完整报告里直接点名了。",
+  "想知道具体怎么做才能找到TA？答案都写在完整报告里了，看完帮你少走弯路。",
   "你整体很稳没有硬伤，但离再往上抬一档只差临门一脚。到底差在哪，完整报告里写清楚了。"
  ]
 };
@@ -1915,7 +1915,7 @@ function saveCard(r){
 }
 function result(){
  const r=Quiz.score(state.sex,state.answers);
- app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html(r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><section class="report-access"><h2>你的上限为什么卡在这里？</h2><ul><li>哪个维度在悄悄拖后腿，报告里直接点名</li><li>你踮脚够得到谁、稳稳适合谁，三档坐标全拆清</li><li>照着做 30 天把短板补上，上限还能再往上抬一截</li></ul><button id="read" class="primary">查看完整报告</button></section><section class="report-access save-box"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div></section></div></div></section>';
+ app.innerHTML='<section class="result"><div class="result-head"><div class="eyebrow">'+(state.sex==='F'?'女生':'男生')+'线 · 测评完成</div><h1>你的择偶定位上限卡</h1></div><div class="result-layout"><img class="poster" src="'+imgFor(r.key,r.hook)+'" alt="'+html(r.profile.title+'。'+r.profile.text+r.hook)+'"><div class="result-copy"><section class="report-access"><h2>完整报告内容包括但不限于：</h2><ul><li>在现实生活中，如何识别那个潜在的TA？</li><li>朝哪个方向努力，才能接触到更心仪的TA？</li><li>如何在30天内，让自己的择偶上限再上升一级？</li></ul><button id="read" class="primary">查看完整报告</button></section><section class="report-access save-box"><h2 class="save-heading">保存你的画像卡</h2><p class="subtle">可保存为 3:4 竖版图片，发给朋友一起看。</p><div class="actions"><button id="save" class="primary">保存我的上限结果卡</button><button id="again" class="secondary">帮朋友/TA测一次</button></div></section></div></div></section>';
  setClick('save',()=>saveCard(r));setClick('again',()=>{state=fresh();startGender();});setClick('read',()=>goto('report'));
 }
 function report(){
